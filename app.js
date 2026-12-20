@@ -770,12 +770,20 @@
       .map((a) => document.getElementById(a.dataset.nav))
       .filter(Boolean);
 
-    function onScroll() {
+    let rafPending = false;
+    function updateScrollUI() {
+      rafPending = false;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       if (bar && docH > 0) {
-        const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
-        bar.style.width = pct.toFixed(1) + "%";
+        const ratio = Math.min(1, Math.max(0, window.scrollY / docH));
+        bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
       }
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll(".reveal-target:not(.is-revealed)").forEach((node) => {
+        if (node.getBoundingClientRect().top < vh * 0.95) {
+          node.classList.add("is-revealed");
+        }
+      });
       let current = "";
       for (const s of sections) {
         if (s.getBoundingClientRect().top <= 140) current = s.id;
@@ -783,8 +791,43 @@
       navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
     }
 
+    function onScroll() {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateScrollUI);
+      }
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateScrollUI();
+  }
+
+  /* 60FPS GPU Scroll Reveal for Chapters Below the Fold */
+  function initScrollReveal() {
+    const targets = document.querySelectorAll("#cast-worlds .container, #bake-off .container, #engine-qa .container, #reel .container, #ai-hq .container, #blueprint .container, #contact .footer-grid");
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.documentElement.classList.add("reveal-ready");
+    const vh = window.innerHeight || 900;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+
+    targets.forEach((elNode) => {
+      elNode.classList.add("reveal-target");
+      const rect = elNode.getBoundingClientRect();
+      if (rect.top < vh * 0.95) {
+        elNode.classList.add("is-revealed");
+      } else {
+        io.observe(elNode);
+      }
+    });
   }
 
   /* Flagship 16:9 Cinema Film Controls & Hero Jump */
@@ -827,6 +870,7 @@
   }
 
   initChrome();
+  initScrollReveal();
   initCinemaFilm();
   applyLanguage(state.lang, false);
 })();
