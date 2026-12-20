@@ -1,11 +1,22 @@
-/* Interactive behavior for AI Video Production HQ Control Room */
+/* Interactive behavior for AI Video Production HQ Control Room (EN / AR RTL/BiDi) */
 (function () {
   "use strict";
 
-  const DATA = window.STUDIO_DATA;
-  if (!DATA) return;
+  const I18N = window.STUDIO_I18N;
+  if (!I18N) return;
+
+  function detectInitialLang() {
+    try {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "ar" || q === "en") return q;
+      const saved = localStorage.getItem("hq_lang");
+      if (saved === "ar" || saved === "en") return saved;
+    } catch (e) {}
+    return "en";
+  }
 
   const state = {
+    lang: detectInitialLang(),
     heroIdx: 0,
     castLang: "ALL",
     selectedCastId: "sofia",
@@ -15,16 +26,69 @@
     bpLayer: 0
   };
 
-  /* Helper: safe element builder */
+  function getData() {
+    return I18N[state.lang] || I18N.en;
+  }
+
+  /* Safe DOM formatter:
+     - ⟦...⟧ => <span class="bidi-ltr" dir="ltr">...</span>
+     - ⟪...⟫ => <span>...</span> (with recursive ⟦...⟧ support)
+  */
+  function appendBidiSegments(parent, text) {
+    const str = String(text);
+    const re = /⟦([^⟧]+)⟧/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) {
+        parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      }
+      const span = document.createElement("span");
+      span.className = "bidi-ltr";
+      span.setAttribute("dir", "ltr");
+      span.textContent = m[1];
+      parent.appendChild(span);
+      last = re.lastIndex;
+    }
+    if (last < str.length) {
+      parent.appendChild(document.createTextNode(str.slice(last)));
+    }
+  }
+
+  function setFormattedText(node, text) {
+    if (!node) return;
+    const str = text === undefined || text === null ? "" : String(text);
+    node.replaceChildren();
+    const re = /⟪([^⟫]+)⟫/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) {
+        appendBidiSegments(node, str.slice(last, m.index));
+      }
+      const wrap = document.createElement("span");
+      appendBidiSegments(wrap, m[1]);
+      node.appendChild(wrap);
+      last = re.lastIndex;
+    }
+    if (last < str.length) {
+      appendBidiSegments(node, str.slice(last));
+    }
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
+    if (text !== undefined) setFormattedText(node, text);
     return node;
   }
 
-  /* Helper: ArrowUp/Down/Left/Right keyboard navigation for listbox & tablist */
-  function attachArrowNav(container, itemSelector) {
+  function isPureLtrToken(str) {
+    return /^[\x20-\x7E×–—≥≤]+$/.test(String(str || "").trim());
+  }
+
+  /* ArrowUp/Down/Left/Right keyboard navigation for listbox & tablist (RTL-aware) */
+  function attachArrowNav(container, itemSelector, horizontalOnly) {
     if (!container) return;
     container.addEventListener("keydown", (e) => {
       const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"];
@@ -35,10 +99,14 @@
       if (currentIdx === -1) return;
 
       e.preventDefault();
+      const isRtl = document.documentElement.dir === "rtl";
+      const nextKey = isRtl && horizontalOnly ? "ArrowLeft" : "ArrowRight";
+      const prevKey = isRtl && horizontalOnly ? "ArrowRight" : "ArrowLeft";
+
       let nextIdx = currentIdx;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      if (e.key === nextKey || e.key === "ArrowDown") {
         nextIdx = (currentIdx + 1) % items.length;
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      } else if (e.key === prevKey || e.key === "ArrowUp") {
         nextIdx = (currentIdx - 1 + items.length) % items.length;
       } else if (e.key === "Home") {
         nextIdx = 0;
@@ -52,18 +120,18 @@
   }
 
   /* 1. Hero Interactive 7-Stage Schematic */
-  function initHeroSchematic() {
+  const heroSchematic = (function () {
     const container = document.getElementById("hero-schematic");
-    if (!container) return;
+    if (!container) return { render: function () {} };
 
     function renderDetail(idx) {
-      const item = DATA.pipeline[idx];
-      document.getElementById("hs-stage").textContent = item.stage;
-      document.getElementById("hs-metric").textContent = item.metric;
-      document.getElementById("hs-title").textContent = item.title;
-      document.getElementById("hs-body").textContent = item.body;
+      const item = getData().pipeline[idx] || getData().pipeline[0];
+      setFormattedText(document.getElementById("hs-stage"), item.stage);
+      setFormattedText(document.getElementById("hs-metric"), item.metric);
+      setFormattedText(document.getElementById("hs-title"), item.title);
+      setFormattedText(document.getElementById("hs-body"), item.body);
       const link = document.getElementById("hs-link");
-      link.textContent = item.linkLabel;
+      setFormattedText(link, item.linkLabel);
       link.setAttribute("href", item.href);
 
       container.querySelectorAll(".sch-node").forEach((btn, i) => {
@@ -72,49 +140,60 @@
       });
     }
 
-    DATA.pipeline.forEach((step, idx) => {
-      const btn = el("button", "sch-node" + (idx === 0 ? " active" : ""));
-      btn.type = "button";
-      btn.setAttribute("role", "listitem");
-      btn.setAttribute("aria-pressed", String(idx === 0));
-      btn.appendChild(el("span", "sch-num", "0" + (idx + 1)));
-      btn.appendChild(el("span", "sch-short", step.short));
-      btn.addEventListener("click", () => {
-        state.heroIdx = idx;
-        renderDetail(idx);
+    function render() {
+      const DATA = getData();
+      container.replaceChildren();
+      DATA.pipeline.forEach((step, idx) => {
+        const btn = el("button", "sch-node" + (idx === state.heroIdx ? " active" : ""));
+        btn.type = "button";
+        btn.setAttribute("role", "listitem");
+        btn.setAttribute("aria-pressed", String(idx === state.heroIdx));
+        const num = el("span", "sch-num", "0" + (idx + 1));
+        num.setAttribute("dir", "ltr");
+        btn.appendChild(num);
+        btn.appendChild(el("span", "sch-short", step.short));
+        btn.addEventListener("click", () => {
+          state.heroIdx = idx;
+          renderDetail(idx);
+        });
+        container.appendChild(btn);
       });
-      container.appendChild(btn);
-    });
+      renderDetail(state.heroIdx);
+    }
 
-    renderDetail(0);
-  }
+    attachArrowNav(container, ".sch-node", true);
+    return { render };
+  })();
 
   /* 2. Cast & Persistent Worlds */
-  function initCast() {
+  const castSection = (function () {
     const filterWrap = document.getElementById("cast-filter");
     const roster = document.getElementById("cast-roster");
     const thumbs = document.getElementById("roster-thumbs");
-    if (!roster || !thumbs) return;
+    if (!roster || !thumbs || !filterWrap) return { render: function () {} };
 
     function getFiltered() {
+      const cast = getData().cast;
       return state.castLang === "ALL"
-        ? DATA.cast
-        : DATA.cast.filter((c) => c.lang === state.castLang);
+        ? cast
+        : cast.filter((c) => c.lang === state.castLang);
     }
 
     function updateMonitor(persona) {
-      document.getElementById("am-lang").textContent = persona.lang;
-      document.getElementById("am-lang").className = "lang-chip " + persona.lang.toLowerCase();
-      document.getElementById("am-name").textContent = persona.name;
-      document.getElementById("am-meta").textContent = persona.role;
-      document.getElementById("am-views").textContent = persona.views;
-      document.getElementById("am-world-val").textContent = persona.worldSummary;
+      const ui = getData().ui;
+      const langEl = document.getElementById("am-lang");
+      langEl.textContent = persona.lang;
+      langEl.className = "lang-chip " + persona.lang.toLowerCase();
+      setFormattedText(document.getElementById("am-name"), persona.name);
+      setFormattedText(document.getElementById("am-meta"), persona.role);
+      setFormattedText(document.getElementById("am-views"), persona.views);
+      setFormattedText(document.getElementById("am-world-val"), persona.worldSummary);
 
       const pair = document.getElementById("am-pair");
       const pFrame = document.getElementById("am-portrait-frame");
       const pImg = document.getElementById("am-portrait-img");
       pImg.src = persona.portrait;
-      pImg.alt = persona.name + " character anchor portrait";
+      pImg.alt = persona.name + ui.altPortraitSuffix;
       document.getElementById("am-anchor-file").textContent = persona.portraitFile;
 
       const isPortrait = persona.portraitRatio === "portrait";
@@ -129,12 +208,12 @@
         envNote.hidden = true;
         const envImg = document.getElementById("am-env-img");
         envImg.src = persona.env;
-        envImg.alt = persona.name + " persistent environment plate: " + persona.envLabel;
-        document.getElementById("am-env-label").textContent = persona.envLabel;
+        envImg.alt = persona.name + ui.altEnvMid + persona.envLabel;
+        setFormattedText(document.getElementById("am-env-label"), persona.envLabel);
       } else {
         envFrame.hidden = true;
         envNote.hidden = false;
-        document.getElementById("am-env-note-text").textContent = persona.envNote;
+        setFormattedText(document.getElementById("am-env-note-text"), persona.envNote);
         const specDl = document.getElementById("am-mini-spec");
         specDl.replaceChildren();
         (persona.specs || []).forEach((s) => {
@@ -158,6 +237,7 @@
     }
 
     function renderRoster() {
+      const DATA = getData();
       const list = getFiltered();
       if (!list.some((c) => c.id === state.selectedCastId)) {
         state.selectedCastId = list[0].id;
@@ -179,12 +259,16 @@
         const info = el("div", "roster-info");
         const nameLine = el("div", "roster-name-line");
         nameLine.appendChild(el("span", "roster-name", c.name));
-        nameLine.appendChild(el("span", "lang-chip " + c.lang.toLowerCase(), c.lang));
+        const chip = el("span", "lang-chip " + c.lang.toLowerCase(), c.lang);
+        chip.setAttribute("dir", "ltr");
+        nameLine.appendChild(chip);
         info.appendChild(nameLine);
         info.appendChild(el("div", "roster-env", c.envLabel));
         btn.appendChild(info);
 
-        btn.appendChild(el("span", "roster-metric mono-num", c.metricShort));
+        const m = el("span", "roster-metric mono-num", c.metricShort);
+        if (isPureLtrToken(c.metricShort)) m.setAttribute("dir", "ltr");
+        btn.appendChild(m);
 
         btn.addEventListener("click", () => {
           state.selectedCastId = c.id;
@@ -197,39 +281,45 @@
       updateMonitor(current);
     }
 
-    /* All 8 thumbnail strip */
-    DATA.cast.forEach((c) => {
-      const b = el("button", "thumb-btn" + (c.id === state.selectedCastId ? " active" : ""));
-      b.type = "button";
-      b.dataset.id = c.id;
-      b.setAttribute("role", "option");
-      b.setAttribute("aria-selected", String(c.id === state.selectedCastId));
-      b.setAttribute("aria-label", "Inspect " + c.name + " (" + c.lang + ")");
-      const img = el("img");
-      img.src = c.portrait;
-      img.alt = c.name + " portrait";
-      img.loading = "lazy";
-      b.appendChild(img);
+    function renderThumbs() {
+      const DATA = getData();
+      const ui = DATA.ui;
+      thumbs.replaceChildren();
+      DATA.cast.forEach((c) => {
+        const b = el("button", "thumb-btn" + (c.id === state.selectedCastId ? " active" : ""));
+        b.type = "button";
+        b.dataset.id = c.id;
+        b.setAttribute("role", "option");
+        b.setAttribute("aria-selected", String(c.id === state.selectedCastId));
+        b.setAttribute("aria-label", ui.ariaInspectPrefix + c.name + " (" + c.lang + ")");
+        const img = el("img");
+        img.src = c.portrait;
+        img.alt = c.name;
+        img.loading = "lazy";
+        b.appendChild(img);
 
-      const cap = el("div", "thumb-cap");
-      cap.appendChild(el("span", "", c.name));
-      cap.appendChild(el("span", "thumb-lang", c.lang));
-      b.appendChild(cap);
+        const cap = el("div", "thumb-cap");
+        cap.appendChild(el("span", "", c.name));
+        const tLang = el("span", "thumb-lang", c.lang);
+        tLang.setAttribute("dir", "ltr");
+        cap.appendChild(tLang);
+        b.appendChild(cap);
 
-      b.addEventListener("click", () => {
-        if (state.castLang !== "ALL" && state.castLang !== c.lang) {
-          state.castLang = "ALL";
-          filterWrap.querySelectorAll(".filter-btn").forEach((fb) => {
-            const on = fb.dataset.lang === "ALL";
-            fb.classList.toggle("active", on);
-            fb.setAttribute("aria-selected", String(on));
-          });
-        }
-        state.selectedCastId = c.id;
-        renderRoster();
+        b.addEventListener("click", () => {
+          if (state.castLang !== "ALL" && state.castLang !== c.lang) {
+            state.castLang = "ALL";
+            filterWrap.querySelectorAll(".filter-btn").forEach((fb) => {
+              const on = fb.dataset.lang === "ALL";
+              fb.classList.toggle("active", on);
+              fb.setAttribute("aria-selected", String(on));
+            });
+          }
+          state.selectedCastId = c.id;
+          renderRoster();
+        });
+        thumbs.appendChild(b);
       });
-      thumbs.appendChild(b);
-    });
+    }
 
     filterWrap.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -243,19 +333,26 @@
       });
     });
 
-    attachArrowNav(roster, ".roster-row");
-    attachArrowNav(thumbs, ".thumb-btn");
-    attachArrowNav(filterWrap, ".filter-btn");
-    renderRoster();
-  }
+    attachArrowNav(roster, ".roster-row", false);
+    attachArrowNav(thumbs, ".thumb-btn", true);
+    attachArrowNav(filterWrap, ".filter-btn", true);
+
+    function render() {
+      renderThumbs();
+      renderRoster();
+    }
+
+    return { render };
+  })();
 
   /* 3. 8-Engine Video Bake-Off Table */
-  function initBakeOff() {
+  const bakeOffSection = (function () {
     const tbody = document.getElementById("engine-tbody");
     const sortWrap = document.getElementById("engine-sort");
-    if (!tbody || !sortWrap) return;
+    if (!tbody || !sortWrap) return { render: function () {} };
 
     function renderRows() {
+      const DATA = getData();
       const sorted = DATA.engines.slice().sort((a, b) => {
         if (state.engineSort === "cost") return a.costSort - b.costSort;
         if (state.engineSort === "speed") return a.speedSort - b.speedSort;
@@ -267,19 +364,22 @@
       sorted.forEach((eng) => {
         const tr = el("tr", eng.isWinner ? "is-winner" : "");
 
-        /* Engine name */
         const tdName = el("td");
         const nameWrap = el("div", "eng-name-wrap");
-        const titleLine = el("div", "eng-name", eng.name);
-        if (eng.isWinner) titleLine.appendChild(el("span", "win-tag", "WINNER"));
+        const titleLine = el("div", "eng-name");
+        const nameSpan = el("span", "", eng.name);
+        nameSpan.setAttribute("dir", "ltr");
+        titleLine.appendChild(nameSpan);
+        if (eng.isWinner) titleLine.appendChild(el("span", "win-tag", DATA.ui.winTag));
         nameWrap.appendChild(titleLine);
         nameWrap.appendChild(el("span", "eng-sub", eng.sub));
         tdName.appendChild(nameWrap);
         tr.appendChild(tdName);
 
-        /* Cost */
         const tdCost = el("td", "metric-bar-cell");
-        tdCost.appendChild(el("span", "metric-val" + (eng.isWinner ? " cyan" : ""), eng.costLabel));
+        const costVal = el("span", "metric-val" + (eng.isWinner ? " cyan" : ""), eng.costLabel);
+        if (isPureLtrToken(eng.costLabel)) costVal.setAttribute("dir", "ltr");
+        tdCost.appendChild(costVal);
         const cBar = el("div", "inline-bar");
         const cFill = el("span");
         cFill.style.width = eng.costBar + "%";
@@ -288,9 +388,10 @@
         tdCost.appendChild(cBar);
         tr.appendChild(tdCost);
 
-        /* Speed */
         const tdSpeed = el("td", "metric-bar-cell");
-        tdSpeed.appendChild(el("span", "metric-val", eng.speedLabel));
+        const speedVal = el("span", "metric-val", eng.speedLabel);
+        if (isPureLtrToken(eng.speedLabel)) speedVal.setAttribute("dir", "ltr");
+        tdSpeed.appendChild(speedVal);
         const sBar = el("div", "inline-bar");
         const sFill = el("span");
         sFill.style.width = eng.speedBar + "%";
@@ -299,9 +400,10 @@
         tdSpeed.appendChild(sBar);
         tr.appendChild(tdSpeed);
 
-        /* Identity */
         const tdId = el("td", "metric-bar-cell");
-        tdId.appendChild(el("span", "metric-val" + (eng.idSort >= 0.984 ? " lime" : ""), eng.idLabel));
+        const idVal = el("span", "metric-val" + (eng.idSort >= 0.984 ? " lime" : ""), eng.idLabel);
+        if (isPureLtrToken(eng.idLabel)) idVal.setAttribute("dir", "ltr");
+        tdId.appendChild(idVal);
         const iBar = el("div", "inline-bar");
         const iFill = el("span");
         iFill.style.width = eng.idBar + "%";
@@ -310,7 +412,6 @@
         tdId.appendChild(iBar);
         tr.appendChild(tdId);
 
-        /* Notes & Decision */
         const tdNote = el("td");
         tdNote.appendChild(el("span", "status-verdict " + eng.verdictClass, eng.verdict));
         tdNote.appendChild(el("div", "decision-note", eng.note));
@@ -332,22 +433,23 @@
       });
     });
 
-    renderRows();
-  }
+    attachArrowNav(sortWrap, ".filter-btn", true);
+    return { render: renderRows };
+  })();
 
   /* 4. 6-Gate PreShipMediaQAGate Inspector */
-  function initQaGates() {
+  const qaSection = (function () {
     const tabs = document.getElementById("qa-gate-tabs");
-    if (!tabs) return;
+    if (!tabs) return { render: function () {} };
 
     function selectGate(idx) {
       state.gateIdx = idx;
-      const g = DATA.qaGates[idx];
-      document.getElementById("gi-code").textContent = g.code;
-      document.getElementById("gi-name").textContent = g.name;
-      document.getElementById("gi-role").textContent = g.role;
-      document.getElementById("gi-desc").textContent = g.desc;
-      document.getElementById("gi-metric").textContent = g.metric;
+      const g = getData().qaGates[idx] || getData().qaGates[0];
+      setFormattedText(document.getElementById("gi-code"), g.code);
+      setFormattedText(document.getElementById("gi-name"), g.name);
+      setFormattedText(document.getElementById("gi-role"), g.role);
+      setFormattedText(document.getElementById("gi-desc"), g.desc);
+      setFormattedText(document.getElementById("gi-metric"), g.metric);
 
       tabs.querySelectorAll(".gate-tab").forEach((b, i) => {
         const active = i === idx;
@@ -356,26 +458,33 @@
       });
     }
 
-    DATA.qaGates.forEach((g, idx) => {
-      const btn = el("button", "gate-tab" + (idx === 0 ? " active" : ""));
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(idx === 0));
-      btn.appendChild(el("span", "gt-num", g.code));
-      btn.appendChild(el("span", "gt-name", g.name));
-      btn.addEventListener("click", () => selectGate(idx));
-      tabs.appendChild(btn);
-    });
+    function render() {
+      const DATA = getData();
+      tabs.replaceChildren();
+      DATA.qaGates.forEach((g, idx) => {
+        const btn = el("button", "gate-tab" + (idx === state.gateIdx ? " active" : ""));
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === state.gateIdx));
+        btn.appendChild(el("span", "gt-num", g.code));
+        const gtName = el("span", "gt-name", g.name);
+        gtName.setAttribute("dir", "ltr");
+        btn.appendChild(gtName);
+        btn.addEventListener("click", () => selectGate(idx));
+        tabs.appendChild(btn);
+      });
+      selectGate(state.gateIdx);
+    }
 
-    attachArrowNav(tabs, ".gate-tab");
-    selectGate(0);
-  }
+    attachArrowNav(tabs, ".gate-tab", true);
+    return { render };
+  })();
 
   /* 5. Live Curated 9:16 Video Reel */
-  function initReel() {
+  const reelSection = (function () {
     const grid = document.getElementById("reel-grid");
     const filter = document.getElementById("reel-filter");
-    if (!grid || !filter) return;
+    if (!grid || !filter) return { render: function () {} };
 
     function pauseOthers(activeVideo) {
       grid.querySelectorAll("video").forEach((v) => {
@@ -384,6 +493,7 @@
     }
 
     function renderReels() {
+      const DATA = getData();
       const list = state.reelLang === "ALL"
         ? DATA.reels
         : DATA.reels.filter((r) => r.lang === state.reelLang);
@@ -399,7 +509,7 @@
         video.playsInline = true;
         video.preload = "metadata";
         video.poster = r.poster;
-        video.setAttribute("aria-label", r.name + " (" + r.lang + ") " + r.title);
+        video.setAttribute("aria-label", r.name + " (" + r.lang + ") " + r.title.replace(/[⟦⟧]/g, ""));
         const src = el("source");
         src.src = r.video;
         src.type = "video/mp4";
@@ -413,7 +523,9 @@
         const meta = el("div", "reel-meta");
         const head = el("div", "reel-head");
         const nameSpan = el("span", "reel-name", r.name + " ");
-        nameSpan.appendChild(el("span", "lang-chip " + r.lang.toLowerCase(), r.lang));
+        const chip = el("span", "lang-chip " + r.lang.toLowerCase(), r.lang);
+        chip.setAttribute("dir", "ltr");
+        nameSpan.appendChild(chip);
         head.appendChild(nameSpan);
         head.appendChild(el("span", "reel-views mono-num", r.views));
         meta.appendChild(head);
@@ -421,7 +533,11 @@
         meta.appendChild(el("p", "reel-title", r.title));
 
         const tags = el("div", "beat-tags");
-        r.tags.forEach((t) => tags.appendChild(el("span", "beat-tag", t)));
+        r.tags.forEach((t) => {
+          const tagEl = el("span", "beat-tag", t);
+          if (isPureLtrToken(t)) tagEl.setAttribute("dir", "ltr");
+          tags.appendChild(tagEl);
+        });
         meta.appendChild(tags);
 
         card.appendChild(meta);
@@ -441,46 +557,52 @@
       });
     });
 
-    attachArrowNav(filter, ".filter-btn");
-    renderReels();
-  }
+    attachArrowNav(filter, ".filter-btn", true);
+    return { render: renderReels };
+  })();
 
   /* 6. 4-Tier AI HQ Command Center */
-  function initHqTiers() {
+  const hqSection = (function () {
     const stack = document.getElementById("hq-stack");
-    if (!stack) return;
+    if (!stack) return { render: function () {} };
 
-    DATA.hqTiers.forEach((t) => {
-      const card = el("article", "tier-card");
-      card.style.setProperty("--tier-color", t.color);
+    function render() {
+      const DATA = getData();
+      stack.replaceChildren();
+      DATA.hqTiers.forEach((t) => {
+        const card = el("article", "tier-card");
+        card.style.setProperty("--tier-color", t.color);
 
-      const top = el("div", "tier-top");
-      top.appendChild(el("span", "tier-code mono-num", t.tier));
-      top.appendChild(el("span", "tier-cost mono-num", t.cost));
-      card.appendChild(top);
+        const top = el("div", "tier-top");
+        top.appendChild(el("span", "tier-code mono-num", t.tier));
+        top.appendChild(el("span", "tier-cost mono-num", t.cost));
+        card.appendChild(top);
 
-      card.appendChild(el("h3", "", t.title));
-      card.appendChild(el("div", "tier-model", t.model));
+        card.appendChild(el("h3", "", t.title));
+        card.appendChild(el("div", "tier-model", t.model));
 
-      const ul = el("ul", "tier-list");
-      t.items.forEach((txt) => ul.appendChild(el("li", "", txt)));
-      card.appendChild(ul);
+        const ul = el("ul", "tier-list");
+        t.items.forEach((txt) => ul.appendChild(el("li", "", txt)));
+        card.appendChild(ul);
 
-      card.appendChild(el("div", "tier-proof", t.proof));
-      stack.appendChild(card);
-    });
-  }
+        card.appendChild(el("div", "tier-proof", t.proof));
+        stack.appendChild(card);
+      });
+    }
+
+    return { render };
+  })();
 
   /* 7. Reference Architecture Blueprint */
-  function initBlueprint() {
+  const blueprintSection = (function () {
     const tabs = document.getElementById("bp-tabs");
     const detail = document.getElementById("bp-detail");
     const flowNodes = document.querySelectorAll(".bp-node");
-    if (!tabs || !detail) return;
+    if (!tabs || !detail) return { render: function () {} };
 
     function renderLayer(idx) {
       state.bpLayer = idx;
-      const layer = DATA.blueprintLayers[idx];
+      const layer = getData().blueprintLayers[idx] || getData().blueprintLayers[0];
 
       tabs.querySelectorAll(".bp-tab").forEach((b, i) => {
         const active = i === idx;
@@ -504,7 +626,9 @@
       layer.specs.forEach((s) => {
         const row = el("div");
         row.appendChild(el("dt", "", s.k));
-        row.appendChild(el("dd", "", s.v));
+        const dd = el("dd", "", s.v);
+        if (isPureLtrToken(s.v)) dd.setAttribute("dir", "ltr");
+        row.appendChild(dd);
         dl.appendChild(row);
       });
       box.appendChild(dl);
@@ -513,16 +637,21 @@
       detail.appendChild(box);
     }
 
-    DATA.blueprintLayers.forEach((layer, idx) => {
-      const btn = el("button", "bp-tab" + (idx === 0 ? " active" : ""));
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(idx === 0));
-      btn.appendChild(el("span", "bpt-num", layer.num));
-      btn.appendChild(el("span", "bpt-name", layer.tabName));
-      btn.addEventListener("click", () => renderLayer(idx));
-      tabs.appendChild(btn);
-    });
+    function render() {
+      const DATA = getData();
+      tabs.replaceChildren();
+      DATA.blueprintLayers.forEach((layer, idx) => {
+        const btn = el("button", "bp-tab" + (idx === state.bpLayer ? " active" : ""));
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === state.bpLayer));
+        btn.appendChild(el("span", "bpt-num", layer.num));
+        btn.appendChild(el("span", "bpt-name", layer.tabName));
+        btn.addEventListener("click", () => renderLayer(idx));
+        tabs.appendChild(btn);
+      });
+      renderLayer(state.bpLayer);
+    }
 
     flowNodes.forEach((node, idx) => {
       node.setAttribute("role", "button");
@@ -536,12 +665,80 @@
       });
     });
 
-    attachArrowNav(tabs, ".bp-tab");
-    renderLayer(0);
+    attachArrowNav(tabs, ".bp-tab", true);
+    return { render };
+  })();
+
+  /* Bilingual Switcher & Static DOM Sync */
+  function syncLangToggles(lang, ui) {
+    document.querySelectorAll(".lang-toggle").forEach((btn) => {
+      btn.setAttribute("aria-label", ui.langToggleAria);
+      btn.querySelectorAll("[data-lang-opt]").forEach((opt) => {
+        opt.classList.toggle("active", opt.dataset.langOpt === lang);
+      });
+    });
   }
 
-  /* Navigation, Mobile Drawer & Scroll Progress */
+  function applyLanguage(lang, updateUrl) {
+    const next = lang === "ar" ? "ar" : "en";
+    state.lang = next;
+    const DATA = getData();
+    const ui = DATA.ui;
+
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    document.title = ui.pageTitle;
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const key = node.dataset.i18n;
+      if (ui[key] !== undefined) {
+        setFormattedText(node, ui[key]);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+      const key = node.dataset.i18nAria;
+      if (ui[key] !== undefined) {
+        node.setAttribute("aria-label", ui[key]);
+      }
+    });
+
+    syncLangToggles(next, ui);
+
+    try {
+      localStorage.setItem("hq_lang", next);
+    } catch (e) {}
+
+    if (updateUrl) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", next);
+        window.history.replaceState(null, "", url.toString());
+      } catch (e) {}
+    }
+
+    heroSchematic.render();
+    castSection.render();
+    bakeOffSection.render();
+    qaSection.render();
+    reelSection.render();
+    hqSection.render();
+    blueprintSection.render();
+  }
+
+  /* Navigation, Mobile Drawer, Language Toggle & Scroll Progress */
   function initChrome() {
+    document.querySelectorAll(".lang-toggle").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const opt = e.target.closest("[data-lang-opt]");
+        let targetLang = state.lang === "ar" ? "en" : "ar";
+        if (opt && opt.dataset.langOpt !== state.lang) {
+          targetLang = opt.dataset.langOpt;
+        }
+        applyLanguage(targetLang, true);
+      });
+    });
+
     const toggle = document.querySelector(".menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
     if (toggle && drawer) {
@@ -590,12 +787,6 @@
     onScroll();
   }
 
-  initHeroSchematic();
-  initCast();
-  initBakeOff();
-  initQaGates();
-  initReel();
-  initHqTiers();
-  initBlueprint();
   initChrome();
+  applyLanguage(state.lang, false);
 })();

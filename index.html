@@ -21,33 +21,50 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070A10' stroke='%2300F0FF' stroke-width='2'/%3E%3Ccircle cx='10' cy='16' r='3' fill='%2300F0FF'/%3E%3Cpath d='M16 10l9 6-9 6V10z' fill='%23B8FF3C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("lang");
+        var saved = localStorage.getItem("hq_lang");
+        var lang = (q === "ar" || q === "en") ? q : ((saved === "ar" || saved === "en") ? saved : "en");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
-  <header class="top-rail" aria-label="Primary studio navigation">
+  <header class="top-rail" aria-label="Primary studio navigation" data-i18n-aria="navPrimaryAria">
     <div class="rail-inner">
       <a class="brand-mark" href="#hero">
         <span class="signal-dot" aria-hidden="true"></span>
-        <span class="brand-name">Soufiane Elibrahimi</span>
+        <span class="brand-name" data-i18n="brandName">Soufiane Elibrahimi</span>
         <span class="brand-divider" aria-hidden="true">/</span>
-        <span class="brand-sub">AI Video HQ</span>
+        <span class="brand-sub" data-i18n="brandSub">AI Video HQ</span>
       </a>
 
-      <nav class="stage-nav" aria-label="Pipeline stages">
-        <a href="#cast-worlds" data-nav="cast-worlds"><span class="nav-num">01</span>Cast &amp; Worlds</a>
-        <a href="#bake-off" data-nav="bake-off"><span class="nav-num">03</span>Bake-Off</a>
-        <a href="#engine-qa" data-nav="engine-qa"><span class="nav-num">04</span>FastCut &amp; QA</a>
-        <a href="#reel" data-nav="reel"><span class="nav-num">05</span>Live Reel</a>
-        <a href="#ai-hq" data-nav="ai-hq"><span class="nav-num">06</span>AI HQ</a>
-        <a href="#blueprint" data-nav="blueprint"><span class="nav-num">07</span>Blueprint</a>
+      <nav class="stage-nav" aria-label="Pipeline stages" data-i18n-aria="navStagesAria">
+        <a href="#cast-worlds" data-nav="cast-worlds"><span class="nav-num" dir="ltr">01</span><span data-i18n="navCast">Cast &amp; Worlds</span></a>
+        <a href="#bake-off" data-nav="bake-off"><span class="nav-num" dir="ltr">03</span><span data-i18n="navBakeoff">Bake-Off</span></a>
+        <a href="#engine-qa" data-nav="engine-qa"><span class="nav-num" dir="ltr">04</span><span data-i18n="navQa">FastCut &amp; QA</span></a>
+        <a href="#reel" data-nav="reel"><span class="nav-num" dir="ltr">05</span><span data-i18n="navReel">Live Reel</span></a>
+        <a href="#ai-hq" data-nav="ai-hq"><span class="nav-num" dir="ltr">06</span><span data-i18n="navHq">AI HQ</span></a>
+        <a href="#blueprint" data-nav="blueprint"><span class="nav-num" dir="ltr">07</span><span data-i18n="navBlueprint">Blueprint</span></a>
       </nav>
 
       <div class="rail-actions">
-        <a class="btn-rail" href="#contact">Contact</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <button type="button" class="lang-toggle" id="lang-toggle-desktop" aria-label="Switch language to Arabic (عربي)">
+          <span class="lt-opt active" data-lang-opt="en" dir="ltr">EN</span>
+          <span class="lt-sep" aria-hidden="true">|</span>
+          <span class="lt-opt" data-lang-opt="ar" lang="ar" dir="rtl">عربي</span>
+        </button>
+        <a class="btn-rail" href="#contact" data-i18n="navContact">Contact</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-i18n-aria="menuOpenAria">
           <span></span><span></span>
         </button>
       </div>
@@ -56,15 +73,23 @@
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <nav aria-label="Mobile pipeline navigation">
-      <a href="#cast-worlds"><span class="nav-num">01–02</span> Cast &amp; Persistent Worlds</a>
-      <a href="#bake-off"><span class="nav-num">03</span> 8-Engine Bake-Off</a>
-      <a href="#engine-qa"><span class="nav-num">04</span> FastCut &amp; 6-Gate QA</a>
-      <a href="#reel"><span class="nav-num">05</span> Live 9:16 Reel</a>
-      <a href="#ai-hq"><span class="nav-num">06</span> 4-Tier AI HQ</a>
-      <a href="#blueprint"><span class="nav-num">07</span> Multi-Brand Blueprint</a>
-      <a href="#contact"><span class="nav-num">—</span> Contact &amp; Links</a>
+    <nav aria-label="Mobile pipeline navigation" data-i18n-aria="navMobileAria">
+      <a href="#cast-worlds"><span class="nav-num" dir="ltr">01–02</span> <span data-i18n="mNavCast">Cast &amp; Persistent Worlds</span></a>
+      <a href="#bake-off"><span class="nav-num" dir="ltr">03</span> <span data-i18n="mNavBakeoff">8-Engine Bake-Off</span></a>
+      <a href="#engine-qa"><span class="nav-num" dir="ltr">04</span> <span data-i18n="mNavQa">FastCut &amp; 6-Gate QA</span></a>
+      <a href="#reel"><span class="nav-num" dir="ltr">05</span> <span data-i18n="mNavReel">Live 9:16 Reel</span></a>
+      <a href="#ai-hq"><span class="nav-num" dir="ltr">06</span> <span data-i18n="mNavHq">4-Tier AI HQ</span></a>
+      <a href="#blueprint"><span class="nav-num" dir="ltr">07</span> <span data-i18n="mNavBlueprint">Multi-Brand Blueprint</span></a>
+      <a href="#contact"><span class="nav-num">—</span> <span data-i18n="mNavContact">Contact &amp; Links</span></a>
     </nav>
+    <div class="drawer-lang-row">
+      <span class="drawer-lang-label" data-i18n="drawerLangLabel">Interface Language</span>
+      <button type="button" class="lang-toggle" id="lang-toggle-drawer" aria-label="Switch language to Arabic (عربي)">
+        <span class="lt-opt active" data-lang-opt="en" dir="ltr">EN</span>
+        <span class="lt-sep" aria-hidden="true">|</span>
+        <span class="lt-opt" data-lang-opt="ar" lang="ar" dir="rtl">عربي</span>
+      </button>
+    </div>
   </div>
 
   <main id="main-content">
@@ -75,32 +100,32 @@
           <div class="status-line">
             <span class="status-badge">
               <span class="pulse-indicator" aria-hidden="true"></span>
-              <span class="mono-meta">Production Control Room</span>
+              <span class="mono-meta" data-i18n="heroEyebrow">Production Control Room</span>
             </span>
             <span class="meta-sep" aria-hidden="true">|</span>
-            <span class="mono-meta">6+ yrs Backend &amp; Distributed Systems</span>
+            <span class="mono-meta" data-i18n="heroExp">6+ yrs Backend &amp; Distributed Systems</span>
           </div>
 
-          <h1>AI Production Systems Architect &amp; Video Director</h1>
+          <h1 data-i18n="heroTitle">AI Production Systems Architect &amp; Video Director</h1>
 
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n="heroLead">
             I engineer deterministic, anchor-locked 9:16 bilingual (EN / ES) AI video factories that replace prompt-box gambling with repeatable character worlds, a 5.58s Rust renderer, and fail-closed Vision QA.
           </p>
 
-          <p class="hero-stack">
+          <p class="hero-stack" data-i18n="heroStack">
             Built on Node.js, NestJS, TypeScript, Rust, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and Python Vision v4 — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.
           </p>
 
           <div class="hero-ctas">
-            <a class="btn-primary" href="#reel">Watch 8-Reel Proof</a>
-            <a class="btn-secondary" href="#blueprint">Inspect Reference Blueprint</a>
+            <a class="btn-primary" href="#reel" data-i18n="ctaWatchReel">Watch 8-Reel Proof</a>
+            <a class="btn-secondary" href="#blueprint" data-i18n="ctaBlueprint">Inspect Reference Blueprint</a>
           </div>
         </div>
 
-        <aside class="pipeline-schematic" aria-label="Interactive 7-stage pipeline schematic">
+        <aside class="pipeline-schematic" aria-label="Interactive 7-stage pipeline schematic" data-i18n-aria="schematicAria">
           <div class="panel-header">
-            <span class="panel-title">End-to-End Production Signal</span>
-            <span class="panel-badge lime">100% Blind Pre-Ship QA Pass</span>
+            <span class="panel-title" data-i18n="schematicTitle">End-to-End Production Signal</span>
+            <span class="panel-badge lime" data-i18n="schematicBadge">100% Blind Pre-Ship QA Pass</span>
           </div>
           <div class="schematic-nodes" id="hero-schematic" role="list">
             <!-- Populated by app.js -->
@@ -118,31 +143,31 @@
       </div>
 
       <div class="container">
-        <dl class="telemetry-strip" aria-label="Verified production metrics">
+        <dl class="telemetry-strip" aria-label="Verified production metrics" data-i18n-aria="telemetryAria">
           <div class="telemetry-cell">
-            <dt>Organic Views</dt>
-            <dd class="mono-num gold">2,116,254</dd>
-            <span class="telemetry-note">941,091 unique viewers</span>
+            <dt data-i18n="tmViewsLabel">Organic Views</dt>
+            <dd class="mono-num gold" dir="ltr">2,116,254</dd>
+            <span class="telemetry-note" data-i18n="tmViewsNote">941,091 unique viewers</span>
           </div>
           <div class="telemetry-cell">
-            <dt>Videos Shipped</dt>
-            <dd class="mono-num">213</dd>
-            <span class="telemetry-note">183 FB · 18 YT · 12 IG</span>
+            <dt data-i18n="tmShippedLabel">Videos Shipped</dt>
+            <dd class="mono-num" dir="ltr">213</dd>
+            <span class="telemetry-note" dir="ltr">183 FB · 18 YT · 12 IG</span>
           </div>
           <div class="telemetry-cell">
-            <dt>Rust FastCut Avg</dt>
-            <dd class="mono-num cyan">5.58s</dd>
-            <span class="telemetry-note">~7× faster than Remotion</span>
+            <dt data-i18n="tmFastcutLabel">Rust FastCut Avg</dt>
+            <dd class="mono-num cyan" dir="ltr">5.58s</dd>
+            <span class="telemetry-note" data-i18n="tmFastcutNote">~7× faster than Remotion</span>
           </div>
           <div class="telemetry-cell">
-            <dt>Blind Vision QA</dt>
-            <dd class="mono-num lime">92.64/100</dd>
-            <span class="telemetry-note">Strict Continuity Gate · 23 voices quarantined</span>
+            <dt data-i18n="tmQaLabel">Blind Vision QA</dt>
+            <dd class="mono-num lime" dir="ltr">92.64/100</dd>
+            <span class="telemetry-note" data-i18n="tmQaNote">Strict Continuity Gate · 23 voices quarantined</span>
           </div>
           <div class="telemetry-cell">
-            <dt>Compute Economics</dt>
-            <dd class="mono-num cyan">Fixed Pool</dd>
-            <span class="telemetry-note">Amortized capacity via Flow Omni 1.2</span>
+            <dt data-i18n="tmEconLabel">Compute Economics</dt>
+            <dd class="mono-num cyan" data-i18n="tmEconVal">Fixed Pool</dd>
+            <span class="telemetry-note" data-i18n="tmEconNote">Amortized capacity via Flow Omni 1.2</span>
           </div>
         </dl>
       </div>
@@ -153,28 +178,28 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stages 01–02</div>
-            <h2>Cast &amp; Persistent Worlds</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s01Stage">Stages 01–02</div>
+            <h2 data-i18n="s01Title">Cast &amp; Persistent Worlds</h2>
+            <p class="section-desc" data-i18n="s01Desc">
               Every series begins with locked character anchors and matching environment plates provisioned inside a fixed-capacity pool. Retired personas are excluded; all 8 portraits and 8 persistent world plates below represent the active ES and EN production roster.
             </p>
           </div>
-          <div class="filter-group" role="tablist" aria-label="Filter cast by language" id="cast-filter">
-            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-lang="ALL">All 8</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="ES">ES · 5</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="EN">EN · 3</button>
+          <div class="filter-group" role="tablist" aria-label="Filter cast by language" data-i18n-aria="castFilterAria" id="cast-filter">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-lang="ALL" data-i18n="filterAll8">All 8</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="ES" data-i18n="filterEs5">ES · 5</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="EN" data-i18n="filterEn3">EN · 3</button>
           </div>
         </div>
 
         <div class="cast-layout">
-          <div class="cast-roster" id="cast-roster" role="listbox" aria-label="Active character roster">
+          <div class="cast-roster" id="cast-roster" role="listbox" aria-label="Active character roster" data-i18n-aria="castRosterAria">
             <!-- Populated by app.js -->
           </div>
 
           <div class="anchor-monitor" id="anchor-monitor" aria-live="polite">
             <div class="monitor-bar">
               <div class="monitor-identity">
-                <span class="lang-chip" id="am-lang">ES</span>
+                <span class="lang-chip" id="am-lang" dir="ltr">ES</span>
                 <h3 id="am-name">Sofia</h3>
                 <span class="monitor-role" id="am-meta">Series Lead</span>
               </div>
@@ -185,37 +210,37 @@
               <figure class="anchor-frame portrait-slot" id="am-portrait-frame">
                 <img id="am-portrait-img" src="assets/images/persona-sofia-es.jpg" alt="Sofia character anchor portrait" loading="eager">
                 <figcaption>
-                  <span>Character Anchor</span>
-                  <span class="mono-num" id="am-anchor-file">persona-sofia-es.jpg</span>
+                  <span data-i18n="amPortraitCap">Character Anchor</span>
+                  <span class="mono-num" id="am-anchor-file" dir="ltr">persona-sofia-es.jpg</span>
                 </figcaption>
               </figure>
 
               <figure class="anchor-frame env-slot" id="am-env-frame">
                 <img id="am-env-img" src="assets/images/env-sofia-kitchen.jpg" alt="Sofia persistent environment plate: Morning Sunlit Kitchen" loading="lazy">
                 <figcaption>
-                  <span>Environment Plate</span>
+                  <span data-i18n="amEnvCap">Environment Plate</span>
                   <span class="mono-num" id="am-env-label">Morning Sunlit Kitchen</span>
                 </figcaption>
               </figure>
 
               <div class="env-note-card" id="am-env-note" hidden>
-                <span class="note-tag mono-num">Dynamic Scene Anchoring</span>
-                <p id="am-env-note-text">Uses series-specific continuity plates across 39 tracked reels with 37.5% 3-second retention.</p>
+                <span class="note-tag mono-num" data-i18n="amDynamicTag">Dynamic Scene Anchoring</span>
+                <p id="am-env-note-text" data-i18n="amEnvNoteDefault">Uses series-specific continuity plates across 39 tracked reels with 37.5% 3-second retention.</p>
                 <dl class="mini-spec" id="am-mini-spec"></dl>
               </div>
             </div>
 
             <div class="monitor-footer">
               <div class="spec-row">
-                <span class="spec-label">Lock Mechanic</span>
-                <span class="spec-val mono-num">Nano Banana 3 · Fixed Pool</span>
+                <span class="spec-label" data-i18n="amLockLabel">Lock Mechanic</span>
+                <span class="spec-val mono-num" data-i18n="amLockVal">Nano Banana 3 · Fixed Pool</span>
               </div>
               <div class="spec-row">
-                <span class="spec-label">Identity Target</span>
-                <span class="spec-val mono-num cyan">ArcFace cosine ≥ 0.98</span>
+                <span class="spec-label" data-i18n="amIdLabel">Identity Target</span>
+                <span class="spec-val mono-num cyan" dir="ltr">ArcFace cosine ≥ 0.98</span>
               </div>
               <div class="spec-row" id="am-world-spec">
-                <span class="spec-label">Persistent World</span>
+                <span class="spec-label" data-i18n="amWorldLabel">Persistent World</span>
                 <span class="spec-val" id="am-world-val">Morning Sunlit Kitchen</span>
               </div>
             </div>
@@ -224,10 +249,10 @@
 
         <div class="roster-strip-wrap">
           <div class="strip-caption">
-            <span>Quick-select active cast (portrait anchors)</span>
-            <span class="mono-num">8 active · 0 retired</span>
+            <span data-i18n="stripCapLeft">Quick-select active cast (portrait anchors)</span>
+            <span class="mono-num" data-i18n="stripCapRight">8 active · 0 retired</span>
           </div>
-          <div class="roster-thumbs" id="roster-thumbs" role="listbox" aria-label="All 8 active character portraits">
+          <div class="roster-thumbs" id="roster-thumbs" role="listbox" aria-label="All 8 active character portraits" data-i18n-aria="thumbsAria">
             <!-- Populated by app.js -->
           </div>
         </div>
@@ -239,43 +264,43 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stage 03</div>
-            <h2>8-Engine Video Generation Bake-Off</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s03Stage">Stage 03</div>
+            <h2 data-i18n="s03Title">8-Engine Video Generation Bake-Off</h2>
+            <p class="section-desc" data-i18n="s03Desc">
               Side-by-side empirical evaluation across unit cost, render latency, ArcFace facial identity cosine, audio capability, and resolution. Sort any metric to inspect why Google Flow Omni 1.2 (Veo-3) became the production backbone.
             </p>
           </div>
-          <div class="filter-group" role="group" aria-label="Sort video engines" id="engine-sort">
-            <button type="button" class="filter-btn active" aria-pressed="true" data-sort="rank">Overall</button>
-            <button type="button" class="filter-btn" aria-pressed="false" data-sort="cost">Lowest Cost</button>
-            <button type="button" class="filter-btn" aria-pressed="false" data-sort="speed">Fastest Render</button>
-            <button type="button" class="filter-btn" aria-pressed="false" data-sort="identity">Highest Identity</button>
+          <div class="filter-group" role="group" aria-label="Sort video engines" data-i18n-aria="engineSortAria" id="engine-sort">
+            <button type="button" class="filter-btn active" aria-pressed="true" data-sort="rank" data-i18n="sortOverall">Overall</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-sort="cost" data-i18n="sortCost">Lowest Cost</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-sort="speed" data-i18n="sortSpeed">Fastest Render</button>
+            <button type="button" class="filter-btn" aria-pressed="false" data-sort="identity" data-i18n="sortIdentity">Highest Identity</button>
           </div>
         </div>
 
         <div class="winner-banner" id="winner-banner">
           <div class="winner-main">
-            <span class="winner-pill mono-num">Winner · Default Engine</span>
-            <h3>Google Flow Omni 1.2 (Veo-3)</h3>
-            <p>Native WAV audio sync, 1.00× natural pacing, ~1409 Elo, and anchor-locked reference frames running on a predictable fixed-capacity monthly pool.</p>
+            <span class="winner-pill mono-num" data-i18n="winnerPill">Winner · Default Engine</span>
+            <h3 dir="ltr">Google Flow Omni 1.2 (Veo-3)</h3>
+            <p data-i18n="winnerDesc">Native WAV audio sync, 1.00× natural pacing, ~1409 Elo, and anchor-locked reference frames running on a predictable fixed-capacity monthly pool.</p>
           </div>
           <dl class="winner-metrics">
-            <div><dt>Unit Economics</dt><dd class="mono-num cyan">Fixed Pool</dd></div>
-            <div><dt>Render Window</dt><dd class="mono-num">144–150s</dd></div>
-            <div><dt>ArcFace Cosine</dt><dd class="mono-num lime">0.9845</dd></div>
-            <div><dt>Arena Rating</dt><dd class="mono-num gold">~1409 Elo</dd></div>
+            <div><dt data-i18n="wmEconLabel">Unit Economics</dt><dd class="mono-num cyan" data-i18n="wmEconVal">Fixed Pool</dd></div>
+            <div><dt data-i18n="wmRenderLabel">Render Window</dt><dd class="mono-num" dir="ltr">144–150s</dd></div>
+            <div><dt data-i18n="wmArcLabel">ArcFace Cosine</dt><dd class="mono-num lime" dir="ltr">0.9845</dd></div>
+            <div><dt data-i18n="wmEloLabel">Arena Rating</dt><dd class="mono-num gold" dir="ltr">~1409 Elo</dd></div>
           </dl>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="8-engine benchmark matrix" tabindex="0">
+        <div class="table-wrap" role="region" aria-label="8-engine benchmark matrix" data-i18n-aria="tableAria" tabindex="0">
           <table class="benchmark-table">
             <thead>
               <tr>
-                <th scope="col">Engine</th>
-                <th scope="col">Cost / Clip</th>
-                <th scope="col">Render Latency</th>
-                <th scope="col">ArcFace Identity</th>
-                <th scope="col">Notes &amp; Decision</th>
+                <th scope="col" data-i18n="thEngine">Engine</th>
+                <th scope="col" data-i18n="thCost">Cost / Clip</th>
+                <th scope="col" data-i18n="thLatency">Render Latency</th>
+                <th scope="col" data-i18n="thIdentity">ArcFace Identity</th>
+                <th scope="col" data-i18n="thNotes">Notes &amp; Decision</th>
               </tr>
             </thead>
             <tbody id="engine-tbody">
@@ -285,10 +310,10 @@
         </div>
 
         <div class="callout-rose" role="note">
-          <div class="callout-icon mono-num" aria-hidden="true">6 / 6</div>
+          <div class="callout-icon mono-num" aria-hidden="true" dir="ltr">6 / 6</div>
           <div class="callout-copy">
-            <strong>All 6 raw generative outputs failed our deterministic PreShipMediaQAGate out of the box.</strong>
-            <p>
+            <strong data-i18n="calloutStrong">All 6 raw generative outputs failed our deterministic PreShipMediaQAGate out of the box.</strong>
+            <p data-i18n="calloutBody">
               Studio reliability does not come from chasing a better prompt box. It comes from <span>Anchor-First Identity Lock</span> &rarr; <span>Google Flow Omni 1.2</span> &rarr; <span>Structured [A]&rarr;[B]&rarr;[C] Assembly</span> &rarr; <span>Deterministic Fail-Closed QA</span>.
             </p>
           </div>
@@ -301,9 +326,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stage 04</div>
-            <h2>FastCut Rust Engine &amp; 6-Gate PreShipMediaQAGate</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s04Stage">Stage 04</div>
+            <h2 data-i18n="s04Title">FastCut Rust Engine &amp; 6-Gate PreShipMediaQAGate</h2>
+            <p class="section-desc" data-i18n="s04Desc">
               Replacing browser-based frame compositing with a native Rust + libass + FFmpeg GPU assembler cut render time ~7× while a 4,370-line deterministic Python gate blocks broken audio, identity drift, and caption errors before human review.
             </p>
           </div>
@@ -312,29 +337,29 @@
         <div class="engine-qa-grid">
           <div class="panel-console speed-panel">
             <div class="panel-header">
-              <span class="panel-title">Render Speed Benchmark</span>
-              <span class="panel-badge cyan">18/18 Stress Tests</span>
+              <span class="panel-title" data-i18n="speedTitle">Render Speed Benchmark</span>
+              <span class="panel-badge cyan" data-i18n="speedBadge">18/18 Stress Tests</span>
             </div>
 
             <div class="speed-bars" id="speed-bars">
               <div class="speed-row">
                 <div class="speed-label">
-                  <span>Remotion (Chromium React)</span>
-                  <span class="mono-num">39.25s</span>
+                  <span data-i18n="sbRemotionLabel">Remotion (Chromium React)</span>
+                  <span class="mono-num" dir="ltr">39.25s</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill muted" style="width: 100%"></div></div>
               </div>
               <div class="speed-row">
                 <div class="speed-label">
-                  <span>HTML / CDP Capture (20.9–24.9s)</span>
-                  <span class="mono-num">22.90s avg</span>
+                  <span data-i18n="sbCdpLabel">HTML / CDP Capture (20.9–24.9s)</span>
+                  <span class="mono-num" data-i18n="sbCdpVal">22.90s avg</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill slate" style="width: 58.3%"></div></div>
               </div>
               <div class="speed-row winner-row">
                 <div class="speed-label">
-                  <span>FastCut v1 (Rust + libass + FFmpeg GPU)</span>
-                  <span class="mono-num cyan">5.58s avg</span>
+                  <span dir="ltr">FastCut v1 (Rust + libass + FFmpeg GPU)</span>
+                  <span class="mono-num cyan" data-i18n="sbFastcutVal">5.58s avg</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill cyan" style="width: 14.2%"></div></div>
               </div>
@@ -342,50 +367,50 @@
 
             <div class="speed-stats">
               <div class="mini-card">
-                <span class="mc-label">Speedup vs Remotion</span>
-                <span class="mc-val mono-num cyan">~7.0×</span>
-                <span class="mc-sub">4.87–6.32s range</span>
+                <span class="mc-label" data-i18n="mcRemLabel">Speedup vs Remotion</span>
+                <span class="mc-val mono-num cyan" dir="ltr">~7.0×</span>
+                <span class="mc-sub" data-i18n="mcRemSub">4.87–6.32s range</span>
               </div>
               <div class="mini-card">
-                <span class="mc-label">Speedup vs HTML/CDP</span>
-                <span class="mc-val mono-num">~4.1×</span>
-                <span class="mc-sub">Zero headless Chrome boot</span>
+                <span class="mc-label" data-i18n="mcCdpLabel">Speedup vs HTML/CDP</span>
+                <span class="mc-val mono-num" dir="ltr">~4.1×</span>
+                <span class="mc-sub" data-i18n="mcCdpSub">Zero headless Chrome boot</span>
               </div>
               <div class="mini-card">
-                <span class="mc-label">Strict Continuity Gate</span>
-                <span class="mc-val mono-num lime">92.64</span>
-                <span class="mc-sub">100% blind QA pass (/100)</span>
+                <span class="mc-label" data-i18n="mcContLabel">Strict Continuity Gate</span>
+                <span class="mc-val mono-num lime" dir="ltr">92.64</span>
+                <span class="mc-sub" data-i18n="mcContSub">100% blind QA pass (/100)</span>
               </div>
             </div>
           </div>
 
           <div class="panel-console qa-panel">
             <div class="panel-header">
-              <span class="panel-title">PreShipMediaQAGate · 6 Fail-Closed Gates</span>
-              <span class="panel-badge lime">4,370L Python</span>
+              <span class="panel-title" data-i18n="qaTitle">PreShipMediaQAGate · 6 Fail-Closed Gates</span>
+              <span class="panel-badge lime" data-i18n="qaBadge">4,370L Python</span>
             </div>
 
-            <div class="gate-grid" role="tablist" aria-label="Inspect Vision v4 QA gates" id="qa-gate-tabs">
+            <div class="gate-grid" role="tablist" aria-label="Inspect Vision v4 QA gates" data-i18n-aria="qaTabsAria" id="qa-gate-tabs">
               <!-- Populated by app.js -->
             </div>
 
             <div class="gate-inspector" id="qa-gate-inspector" aria-live="polite">
               <div class="gate-insp-top">
                 <span class="gate-insp-code mono-num" id="gi-code">GATE 01</span>
-                <span class="gate-insp-status mono-num" id="gi-status">FAIL-CLOSED</span>
+                <span class="gate-insp-status mono-num" id="gi-status" data-i18n="giStatus">FAIL-CLOSED</span>
               </div>
-              <h3 id="gi-name">ArcFace</h3>
+              <h3 id="gi-name" dir="ltr">ArcFace</h3>
               <p class="gate-role" id="gi-role">Facial identity lock across every beat transition</p>
               <p class="gate-desc" id="gi-desc">Computes embedding cosine similarity between each rendered video frame and its reference persona anchor, blocking drift below threshold before assembly ships.</p>
               <div class="gate-metric-line">
-                <span class="spec-label">Verified Signal</span>
+                <span class="spec-label" data-i18n="giMetricLabel">Verified Signal</span>
                 <span class="mono-num cyan" id="gi-metric">0.9845 cosine on Flow Omni 1.2</span>
               </div>
             </div>
 
             <div class="quarantine-note">
-              <span class="mono-num rose">23 quarantined</span>
-              <span>Defective TTS voice renders caught and blocked automatically before shipping.</span>
+              <span class="mono-num rose" data-i18n="quarantineBadge">23 quarantined</span>
+              <span data-i18n="quarantineText">Defective TTS voice renders caught and blocked automatically before shipping.</span>
             </div>
           </div>
         </div>
@@ -397,16 +422,16 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stage 05</div>
-            <h2>Live Curated 9:16 Reel &amp; Organic Traction</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s05Stage">Stage 05</div>
+            <h2 data-i18n="s05Title">Live Curated 9:16 Reel &amp; Organic Traction</h2>
+            <p class="section-desc" data-i18n="s05Desc">
               Eight shipped bilingual (ES / EN) commercial CPG spots and multi-scene narrative cuts rendered through the Anchor-First &rarr; Flow Omni 1.2 &rarr; FastCut v1 pipeline. All videos are H.264 720&times;1280 fast-start streams with original audio and product-in-hand continuity.
             </p>
           </div>
-          <div class="filter-group" role="tablist" aria-label="Filter video reel by language" id="reel-filter">
-            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-lang="ALL">All 8</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="ES">ES · 5</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="EN">EN · 3</button>
+          <div class="filter-group" role="tablist" aria-label="Filter video reel by language" data-i18n-aria="reelFilterAria" id="reel-filter">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-lang="ALL" data-i18n="filterAll8">All 8</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="ES" data-i18n="filterEs5">ES · 5</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="EN" data-i18n="filterEn3">EN · 3</button>
           </div>
         </div>
 
@@ -416,24 +441,24 @@
 
         <div class="fleet-breakdown">
           <div class="fb-item">
-            <span class="fb-label">Total Fleet Views</span>
-            <span class="fb-val mono-num gold">2,116,254</span>
+            <span class="fb-label" data-i18n="fbViewsLabel">Total Fleet Views</span>
+            <span class="fb-val mono-num gold" dir="ltr">2,116,254</span>
           </div>
           <div class="fb-item">
-            <span class="fb-label">Unique Viewers</span>
-            <span class="fb-val mono-num">941,091</span>
+            <span class="fb-label" data-i18n="fbUniqueLabel">Unique Viewers</span>
+            <span class="fb-val mono-num" dir="ltr">941,091</span>
           </div>
           <div class="fb-item">
-            <span class="fb-label">Organic Followers</span>
-            <span class="fb-val mono-num">4,650</span>
+            <span class="fb-label" data-i18n="fbFollowersLabel">Organic Followers</span>
+            <span class="fb-val mono-num" dir="ltr">4,650</span>
           </div>
           <div class="fb-item">
-            <span class="fb-label">Channel Split (213 videos)</span>
-            <span class="fb-val mono-num">183 FB · 18 YT · 12 IG</span>
+            <span class="fb-label" data-i18n="fbSplitLabel">Channel Split (213 videos)</span>
+            <span class="fb-val mono-num" dir="ltr">183 FB · 18 YT · 12 IG</span>
           </div>
           <div class="fb-item">
-            <span class="fb-label">Hook &amp; Story Architectures</span>
-            <span class="fb-val mono-num cyan">39 tested</span>
+            <span class="fb-label" data-i18n="fbHooksLabel">Hook &amp; Story Architectures</span>
+            <span class="fb-val mono-num cyan" data-i18n="fbHooksVal">39 tested</span>
           </div>
         </div>
       </div>
@@ -444,9 +469,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stage 06</div>
-            <h2>The 4-Tier AI HQ Command Center</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s06Stage">Stage 06</div>
+            <h2 data-i18n="s06Title">The 4-Tier AI HQ Command Center</h2>
+            <p class="section-desc" data-i18n="s06Desc">
               One director operating a tiered multi-model compute OS. Deterministic scripts handle exact verification at zero tokens; multimodal execution, thin architecture, and unit-economics strategy stay strictly separated.
             </p>
           </div>
@@ -458,19 +483,19 @@
 
         <div class="separation-banner">
           <div class="sep-block">
-            <span class="mono-num cyan">Builder</span>
-            <strong>Tier 1 · High-Speed Multimodal QA</strong>
-            <span>Frame/audio inspection &amp; execution</span>
+            <span class="mono-num cyan" data-i18n="sepBuilderTag">Builder</span>
+            <strong data-i18n="sepBuilderTitle">Tier 1 · High-Speed Multimodal QA</strong>
+            <span data-i18n="sepBuilderSub">Frame/audio inspection &amp; execution</span>
           </div>
           <div class="sep-wall" aria-hidden="true">
-            <span class="mono-num">!=</span>
+            <span class="mono-num" dir="ltr">!=</span>
           </div>
           <div class="sep-block">
-            <span class="mono-num lime">Verifier</span>
-            <strong>Tier 2 · Low-Latency Control Plane</strong>
-            <span>Independent cross-model audit before ship</span>
+            <span class="mono-num lime" data-i18n="sepVerifierTag">Verifier</span>
+            <strong data-i18n="sepVerifierTitle">Tier 2 · Low-Latency Control Plane</strong>
+            <span data-i18n="sepVerifierSub">Independent cross-model audit before ship</span>
           </div>
-          <p class="sep-caption">
+          <p class="sep-caption" data-i18n="sepCaption">
             Keeping the orchestrator control plane lean and forcing independent cross-model verification prevents blind-spot cascades across multi-agent builds.
           </p>
         </div>
@@ -482,38 +507,38 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="stage-index mono-num">Stage 07</div>
-            <h2>Reference Architecture: Scaling to a Multi-Brand AI Director HQ</h2>
-            <p class="section-desc">
+            <div class="stage-index mono-num" data-i18n="s07Stage">Stage 07</div>
+            <h2 data-i18n="s07Title">Reference Architecture: Scaling to a Multi-Brand AI Director HQ</h2>
+            <p class="section-desc" data-i18n="s07Desc">
               Architecture-ready scaling modules extending the live 9:16 EN/ES factory into a multi-brand platform with automated engine routing, pre-workshop Vision QA filtering roughly 80% of defects before human reviewers, sub-6-second Rust re-edits, 16:9 cinema brand films, and native Arabic (RTL/BiDi) localization.
             </p>
           </div>
         </div>
 
         <div class="blueprint-shell">
-          <div class="bp-tabs" role="tablist" aria-label="Blueprint architecture layers" id="bp-tabs">
+          <div class="bp-tabs" role="tablist" aria-label="Blueprint architecture layers" data-i18n-aria="bpTabsAria" id="bp-tabs">
             <!-- Populated by app.js -->
           </div>
 
-          <div class="bp-flow" aria-label="End-to-end multi-brand signal flow">
+          <div class="bp-flow" aria-label="End-to-end multi-brand signal flow" data-i18n-aria="bpFlowAria">
             <div class="bp-node" data-layer="0">
-              <span class="mono-num">L1</span>
-              <strong>Creative Brief &amp; Brand Locks</strong>
+              <span class="mono-num" dir="ltr">L1</span>
+              <strong data-i18n="bpNode1">Creative Brief &amp; Brand Locks</strong>
             </div>
             <span class="bp-arrow" aria-hidden="true"></span>
             <div class="bp-node" data-layer="1">
-              <span class="mono-num">L2</span>
-              <strong>Anchor-Locked Engine Router</strong>
+              <span class="mono-num" dir="ltr">L2</span>
+              <strong data-i18n="bpNode2">Anchor-Locked Engine Router</strong>
             </div>
             <span class="bp-arrow" aria-hidden="true"></span>
             <div class="bp-node" data-layer="2">
-              <span class="mono-num">L3</span>
-              <strong>Pre-Workshop Vision QA (~80% filtered)</strong>
+              <span class="mono-num" dir="ltr">L3</span>
+              <strong data-i18n="bpNode3">Pre-Workshop Vision QA (~80% filtered)</strong>
             </div>
             <span class="bp-arrow" aria-hidden="true"></span>
             <div class="bp-node" data-layer="3">
-              <span class="mono-num">L4</span>
-              <strong>Rust Re-Edit (&lt;6s) &amp; Dual Output</strong>
+              <span class="mono-num" dir="ltr">L4</span>
+              <strong data-i18n="bpNode4">Rust Re-Edit (&lt;6s) &amp; Dual Output</strong>
             </div>
           </div>
 
@@ -528,32 +553,32 @@
   <footer id="contact" class="site-footer">
     <div class="container footer-grid">
       <div class="footer-lead">
-        <div class="stage-index mono-num">Direct Engineering &amp; Direction</div>
-        <h2>Soufiane Elibrahimi</h2>
-        <p>
+        <div class="stage-index mono-num" data-i18n="footerEyebrow">Direct Engineering &amp; Direction</div>
+        <h2 data-i18n="brandName">Soufiane Elibrahimi</h2>
+        <p data-i18n="footerBio">
           Available to architect anchor-locked AI video production systems, multi-engine routing pipelines, deterministic Vision QA suites, and agent-run studio command centers.
         </p>
-        <div class="lang-line mono-num">Native Arabic (RTL/BiDi) · English (C1) · French (C1)</div>
+        <div class="lang-line mono-num" data-i18n="footerLangs">Native Arabic (RTL/BiDi) · English (C1) · French (C1)</div>
       </div>
 
       <div class="footer-links">
         <a class="contact-card" href="mailto:elibrahimi.soufiane@gmail.com">
-          <span class="cc-label">Email</span>
-          <span class="cc-val mono-num">elibrahimi.soufiane@gmail.com</span>
+          <span class="cc-label" data-i18n="ccEmailLabel">Email</span>
+          <span class="cc-val mono-num" dir="ltr">elibrahimi.soufiane@gmail.com</span>
         </a>
         <a class="contact-card" href="https://www.linkedin.com/in/elibrahimi-soufiane" target="_blank" rel="noopener noreferrer">
-          <span class="cc-label">LinkedIn</span>
-          <span class="cc-val mono-num">linkedin.com/in/elibrahimi-soufiane</span>
+          <span class="cc-label" data-i18n="ccLinkedinLabel">LinkedIn</span>
+          <span class="cc-val mono-num" dir="ltr">linkedin.com/in/elibrahimi-soufiane</span>
         </a>
         <a class="contact-card" href="https://github.com/selibrah/ai-video-production-hq" target="_blank" rel="noopener noreferrer">
-          <span class="cc-label">Repository</span>
-          <span class="cc-val mono-num">github.com/selibrah/ai-video-production-hq</span>
+          <span class="cc-label" data-i18n="ccGithubLabel">Repository</span>
+          <span class="cc-val mono-num" dir="ltr">github.com/selibrah/ai-video-production-hq</span>
         </a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>All metrics verified from production logs — strictly organic views, render benchmarks, and QA verdicts.</span>
-      <span class="mono-num">Zero-Framework Static Build</span>
+      <span data-i18n="footerVerify">All metrics verified from production logs — strictly organic views, render benchmarks, and QA verdicts.</span>
+      <span class="mono-num" data-i18n="footerBuild">Zero-Framework Static Build</span>
     </div>
   </footer>
 
