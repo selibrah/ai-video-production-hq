@@ -23,6 +23,34 @@
     return node;
   }
 
+  /* Helper: ArrowUp/Down/Left/Right keyboard navigation for listbox & tablist */
+  function attachArrowNav(container, itemSelector) {
+    if (!container) return;
+    container.addEventListener("keydown", (e) => {
+      const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"];
+      if (!keys.includes(e.key)) return;
+      const items = Array.from(container.querySelectorAll(itemSelector));
+      if (!items.length) return;
+      const currentIdx = items.indexOf(document.activeElement);
+      if (currentIdx === -1) return;
+
+      e.preventDefault();
+      let nextIdx = currentIdx;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        nextIdx = (currentIdx + 1) % items.length;
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        nextIdx = (currentIdx - 1 + items.length) % items.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = items.length - 1;
+      }
+      const target = items[nextIdx];
+      target.focus();
+      target.click();
+    });
+  }
+
   /* 1. Hero Interactive 7-Stage Schematic */
   function initHeroSchematic() {
     const container = document.getElementById("hero-schematic");
@@ -123,7 +151,9 @@
         b.setAttribute("aria-selected", String(active));
       });
       thumbs.querySelectorAll(".thumb-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.id === persona.id);
+        const active = b.dataset.id === persona.id;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
       });
     }
 
@@ -172,6 +202,8 @@
       const b = el("button", "thumb-btn" + (c.id === state.selectedCastId ? " active" : ""));
       b.type = "button";
       b.dataset.id = c.id;
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", String(c.id === state.selectedCastId));
       b.setAttribute("aria-label", "Inspect " + c.name + " (" + c.lang + ")");
       const img = el("img");
       img.src = c.portrait;
@@ -211,6 +243,9 @@
       });
     });
 
+    attachArrowNav(roster, ".roster-row");
+    attachArrowNav(thumbs, ".thumb-btn");
+    attachArrowNav(filterWrap, ".filter-btn");
     renderRoster();
   }
 
@@ -288,7 +323,11 @@
     sortWrap.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.engineSort = btn.dataset.sort;
-        sortWrap.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        sortWrap.querySelectorAll(".filter-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
         renderRows();
       });
     });
@@ -328,6 +367,7 @@
       tabs.appendChild(btn);
     });
 
+    attachArrowNav(tabs, ".gate-tab");
     selectGate(0);
   }
 
@@ -401,6 +441,7 @@
       });
     });
 
+    attachArrowNav(filter, ".filter-btn");
     renderReels();
   }
 
@@ -495,6 +536,7 @@
       });
     });
 
+    attachArrowNav(tabs, ".bp-tab");
     renderLayer(0);
   }
 
@@ -503,16 +545,25 @@
     const toggle = document.querySelector(".menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
     if (toggle && drawer) {
+      function closeDrawer(restoreFocus) {
+        if (drawer.hidden) return;
+        drawer.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus) toggle.focus();
+      }
       toggle.addEventListener("click", () => {
         const open = drawer.hidden;
         drawer.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
       });
       drawer.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          drawer.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
-        });
+        a.addEventListener("click", () => closeDrawer(false));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !drawer.hidden) {
+          e.preventDefault();
+          closeDrawer(true);
+        }
       });
     }
 

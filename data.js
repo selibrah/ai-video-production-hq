@@ -4,7 +4,7 @@ window.STUDIO_DATA = {
     {
       stage: "Stage 01",
       short: "Anchor",
-      metric: "0 cr / ref",
+      metric: "Fixed Pool",
       title: "Identity Anchor Lock",
       body: "Nano Banana 3 reference portraits lock facial geometry, wardrobe, and natural lighting before any video generation runs.",
       href: "#cast-worlds",
@@ -13,18 +13,18 @@ window.STUDIO_DATA = {
     {
       stage: "Stage 02",
       short: "World",
-      metric: "6 plates",
+      metric: "8 plates",
       title: "Persistent Environment Plates",
-      body: "Dedicated salon, cafecito, van cab, breakroom, dining kitchen, and garage plates anchor multi-episode continuity.",
+      body: "Dedicated sunlit kitchen, commuter sedan, salon, cafecito, van cab, breakroom, dining kitchen, and garage plates anchor multi-episode continuity.",
       href: "#cast-worlds",
       linkLabel: "Inspect World Pairs"
     },
     {
       stage: "Stage 03",
       short: "Flow",
-      metric: "$0.00 cash",
+      metric: "Fixed Pool",
       title: "Google Flow Omni 1.2 (Veo-3)",
-      body: "Winner of the 8-engine bake-off: 0.9845 ArcFace cosine, ~1409 Elo, native WAV audio, and 1.00× pacing from monthly pool credits.",
+      body: "Winner of the 8-engine bake-off: 0.9845 ArcFace cosine, ~1409 Elo, native WAV audio, and 1.00× pacing on a predictable monthly pool.",
       href: "#bake-off",
       linkLabel: "Compare 8 Engines"
     },
@@ -50,8 +50,8 @@ window.STUDIO_DATA = {
       stage: "Stage 06",
       short: "Reel",
       metric: "2.11M+ views",
-      title: "Curated Organic Fleet",
-      body: "213 shipped videos across 39 tested cinematic and hook structures delivering 941,091 unique viewers and 4,650 organic followers.",
+      title: "Curated 9:16 Bilingual Fleet",
+      body: "213 shipped EN / ES commercial and narrative videos across 39 tested structures delivering 941,091 unique viewers and 4,650 organic followers.",
       href: "#reel",
       linkLabel: "Watch Live Reel"
     },
@@ -71,127 +71,113 @@ window.STUDIO_DATA = {
       id: "sofia",
       name: "Sofia",
       lang: "ES",
-      role: "Series Lead · Spanish Fleet",
+      role: "Sunlit Home Kitchen · ES",
       views: "1.1M+ views",
       metricShort: "1.1M+",
       portrait: "assets/images/persona-sofia-es.jpg",
       portraitFile: "persona-sofia-es.jpg",
       portraitRatio: "portrait",
-      env: null,
-      envLabel: "Warehouse + Home Kitchen",
-      worldSummary: "Warehouse + Home Kitchen",
-      envNote: "Flagship Spanish cast member driving 39 tracked reels totaling 1,232,452 timeseries views with 37.5% 3-second retention.",
-      specs: [
-        { k: "Tracked Reels", v: "39 reels" },
-        { k: "Top Single Reel", v: "255,434" },
-        { k: "#2 / #3 Reels", v: "110K / 102K" },
-        { k: "3s Retention", v: "37.5%" }
-      ]
+      env: "assets/images/env-sofia-kitchen.jpg",
+      envLabel: "Morning Sunlit Kitchen",
+      worldSummary: "Morning Sunlit Kitchen"
     },
     {
       id: "carlos",
       name: "Carlos",
       lang: "ES",
-      role: "Commuter Arc · Spanish Fleet",
+      role: "Commuter Sedan · ES",
       views: "548.2K views",
       metricShort: "548.2K",
       portrait: "assets/images/persona-carlos-es.jpg",
       portraitFile: "persona-carlos-es.jpg",
       portraitRatio: "portrait",
-      env: null,
-      envLabel: "Cabin POV + Home Kitchen",
-      worldSummary: "Vehicle Cabin + Home Kitchen",
-      envNote: "Midday commuter format transitioning cleanly from natural daylight cabin framing into kitchen anchor continuity.",
-      specs: [
-        { k: "Organic Views", v: "548.2K" },
-        { k: "Anchor Format", v: "9:16 portrait" },
-        { k: "Structure", v: "[A]→[B]→[C]" },
-        { k: "Audio Engine", v: "Native Flow" }
-      ]
+      env: "assets/images/env-carlos-sedan.jpg",
+      envLabel: "Golden-Hour Commuter Sedan",
+      worldSummary: "Golden-Hour Commuter Sedan"
     },
     {
       id: "marisol",
       name: "Marisol",
       lang: "ES",
-      role: "Chairside Stories · Spanish Fleet",
+      role: "Hair Salon Studio · ES",
       views: "123.4K views",
       metricShort: "123.4K",
       portrait: "assets/images/persona-marisol-es.jpg",
       portraitFile: "persona-marisol-es.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-marisol-salon.jpg",
-      envLabel: "Salon Station",
-      worldSummary: "Salon Station"
+      envLabel: "Hair Salon Studio",
+      worldSummary: "Hair Salon Studio"
     },
     {
       id: "elena",
       name: "Elena",
       lang: "ES",
-      role: "Shift Routine · Spanish Fleet",
+      role: "Hospital Shift & Cafecito · ES",
       views: "91.3K views",
       metricShort: "91.3K",
       portrait: "assets/images/persona-elena-es.jpg",
       portraitFile: "persona-elena-es.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-elena-cafecito.jpg",
-      envLabel: "Miami Cafecito",
-      worldSummary: "Miami Cafecito"
+      envLabel: "Cafecito Breakroom",
+      worldSummary: "Cafecito Breakroom"
     },
     {
       id: "hector",
       name: "Hector",
       lang: "ES",
-      role: "Route Dispatch · Spanish Fleet",
+      role: "Delivery Van Cab · ES",
       views: "22.9K views",
       metricShort: "22.9K",
       portrait: "assets/images/persona-hector-es.jpg",
       portraitFile: "persona-hector-es.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-hector-van.jpg",
-      envLabel: "Van Cab",
-      worldSummary: "Van Cab"
+      envLabel: "Delivery Van Cab",
+      worldSummary: "Delivery Van Cab"
     },
     {
       id: "denise",
       name: "Denise",
       lang: "EN",
-      role: "Flagship EN Launch · 53, Atlanta",
-      views: "Flagship [A2]",
+      role: "Hospital Breakroom · EN",
+      views: "Flagship EN",
       metricShort: "EN Lead",
       portrait: "assets/images/persona-denise-en.jpg",
       portraitFile: "persona-denise-en.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-denise-breakroom.jpg",
-      envLabel: "Atlanta Breakroom",
-      worldSummary: "Atlanta Breakroom"
+      envLabel: "Hospital Breakroom",
+      worldSummary: "Hospital Breakroom"
     },
     {
       id: "grace",
       name: "Grace",
       lang: "EN",
-      role: "Flagship EN Launch · 62, San Diego",
-      views: "Flagship EN",
+      role: "Dining Kitchen · EN",
+      views: "Multi-Scene EN",
       metricShort: "EN Cast",
       portrait: "assets/images/persona-grace-en.jpg",
       portraitFile: "persona-grace-en.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-grace-kitchen.jpg",
-      envLabel: "San Diego Dining Kitchen",
-      worldSummary: "San Diego Dining Kitchen"
+      envLabel: "Sunlit Dining Kitchen",
+      worldSummary: "Sunlit Dining Kitchen"
     },
     {
       id: "ray",
       name: "Ray",
       lang: "EN",
-      role: "Flagship EN Launch · 58, Tulsa",
+      role: "Garage Workshop · EN",
       views: "Flagship EN",
       metricShort: "EN Cast",
       portrait: "assets/images/persona-ray-en.jpg",
       portraitFile: "persona-ray-en.jpg",
       portraitRatio: "landscape",
       env: "assets/images/env-ray-garage.jpg",
-      envLabel: "Tulsa Garage Shop",
-      worldSummary: "Tulsa Garage Shop"
+      envLabel: "Garage Workshop",
+      worldSummary: "Garage Workshop"
     }
   ],
 
@@ -199,8 +185,8 @@ window.STUDIO_DATA = {
     {
       rank: 1,
       name: "Google Flow Omni 1.2 (Veo-3)",
-      sub: "24 cr/8s pool · Native WAV + 1.00× pacing · ~1409 Elo",
-      costLabel: "$0.00 incremental",
+      sub: "Fixed-capacity monthly pool · Native WAV + 1.00× pacing · ~1409 Elo",
+      costLabel: "Fixed Pool",
       costSort: 0,
       costBar: 4,
       costColor: "var(--cyan)",
@@ -212,7 +198,7 @@ window.STUDIO_DATA = {
       idBar: 92,
       verdictClass: "win",
       verdict: "Winner · Active",
-      note: "Zero marginal cash + 0 cr Nano Banana 3 anchor frames + reliable native audio sync.",
+      note: "Predictable unit-cost routing + Nano Banana 3 anchor frames + reliable native WAV audio sync.",
       isWinner: true
     },
     {
@@ -397,54 +383,84 @@ window.STUDIO_DATA = {
 
   reels: [
     {
-      id: "sofia",
-      name: "Sofia",
+      id: "marisol",
+      name: "Marisol",
       lang: "ES",
-      views: "1.1M+ views",
-      title: "Warehouse Aisle Trilogy — v3 FastCut",
-      video: "assets/videos/reel-sofia-es.mp4",
-      poster: "assets/posters/reel-sofia-es.jpg",
-      tags: ["[A]→[B]→[C]", "21.7s", "ES", "v3 Cut"]
+      views: "123.4K views",
+      title: "Commercial CPG Spot · Salon-to-Product Continuity",
+      video: "assets/videos/reel-marisol-es.mp4",
+      poster: "assets/posters/reel-marisol-es.jpg",
+      tags: ["CPG Spot", "23.6s", "ES", "Salon Anchor"]
     },
     {
-      id: "carlos",
-      name: "Carlos",
-      lang: "ES",
-      views: "548.2K views",
-      title: "2 PM Commuter Arc — Option B FastCut",
-      video: "assets/videos/reel-carlos-es.mp4",
-      poster: "assets/posters/reel-carlos-es.jpg",
-      tags: ["[A]→[B]→[C]", "22.9s", "ES", "Cabin→Kitchen"]
+      id: "grace",
+      name: "Grace",
+      lang: "EN",
+      views: "Multi-Scene EN",
+      title: "Multi-Scene Narrative Continuity · Zero-Cut Anchor Lock",
+      video: "assets/videos/reel-grace-en.mp4",
+      poster: "assets/posters/reel-grace-en.jpg",
+      tags: ["Multi-Scene", "16.1s", "EN", "Anchor Lock"]
     },
     {
       id: "elena",
       name: "Elena",
       lang: "ES",
       views: "91.3K views",
-      title: "5-Thing Shift Routine — Option B FastCut",
+      title: "Commercial CPG Spot · Clean Natural Acting, Zero UI Clutter",
       video: "assets/videos/reel-elena-es.mp4",
       poster: "assets/posters/reel-elena-es.jpg",
-      tags: ["[A]→[B]→[C]", "22.9s", "ES", "Cafecito World"]
+      tags: ["CPG Spot", "24.2s", "ES", "Clean Frame"]
+    },
+    {
+      id: "hector",
+      name: "Hector",
+      lang: "ES",
+      views: "22.9K views",
+      title: "Commercial CPG Spot · Van Cab Environment & Tight Audio Sync",
+      video: "assets/videos/reel-hector-es.mp4",
+      poster: "assets/posters/reel-hector-es.jpg",
+      tags: ["CPG Spot", "15.2s", "ES", "Van Cab"]
+    },
+    {
+      id: "sofia",
+      name: "Sofia",
+      lang: "ES",
+      views: "1.1M+ views",
+      title: "Commercial CPG Spot · Portrait-to-Kitchen Anchor Fidelity",
+      video: "assets/videos/reel-sofia-es.mp4",
+      poster: "assets/posters/reel-sofia-es.jpg",
+      tags: ["[A]→[B]→[C]", "21.7s", "ES", "Top Reach"]
     },
     {
       id: "denise",
       name: "Denise",
       lang: "EN",
-      views: "Golden-Ear [A2]",
-      title: "Aisle-Rank Flagship — Breakroom Continuity",
+      views: "Flagship EN",
+      title: "Commercial CPG Spot · Natural EN Lip-Sync & Product Handling",
       video: "assets/videos/reel-denise-en.mp4",
       poster: "assets/posters/reel-denise-en.jpg",
-      tags: ["[A2] Flagship", "21.5s", "EN", "Atlanta"]
+      tags: ["CPG Spot", "21.5s", "EN", "Lip-Sync"]
     },
     {
       id: "ray",
       name: "Ray",
       lang: "EN",
       views: "EN Launch Cut",
-      title: "2 PM Garage Crash — Persistent Shop World",
+      title: "Commercial CPG Spot · Multi-Location Character Lock",
       video: "assets/videos/reel-ray-en.mp4",
       poster: "assets/posters/reel-ray-en.jpg",
-      tags: ["[A]→[B]→[C]", "23.2s", "EN", "Tulsa Garage"]
+      tags: ["[A]→[B]→[C]", "23.2s", "EN", "Garage World"]
+    },
+    {
+      id: "carlos",
+      name: "Carlos",
+      lang: "ES",
+      views: "548.2K views",
+      title: "Commercial CPG Spot · Verified Clean Subtitles & Pack Fidelity",
+      video: "assets/videos/reel-carlos-es.mp4",
+      poster: "assets/posters/reel-carlos-es.jpg",
+      tags: ["CPG Spot", "22.0s", "ES", "Clean OCR"]
     }
   ],
 
@@ -453,12 +469,12 @@ window.STUDIO_DATA = {
       tier: "Tier 0",
       cost: "0 LLM tokens",
       color: "var(--lime)",
-      title: "Deterministic Gates",
+      title: "Deterministic Local QA & FFmpeg/Rust",
       model: "Python + Rust Local Binaries",
       items: [
         "PreShipMediaQAGate (4,370 lines, 6 fail-closed gates)",
         "Architecture Linter (2,951 lines) blocking drift",
-        "Compact live world_state (<8 KB) injected per run"
+        "Compact live state snapshot (<8 KB) injected per run"
       ],
       proof: "100% exact · zero hallucinations"
     },
@@ -466,38 +482,38 @@ window.STUDIO_DATA = {
       tier: "Tier 1",
       cost: "Multimodal Hands",
       color: "var(--cyan)",
-      title: "Execution & Vision QA",
-      model: "Gemini Helium",
+      title: "High-Speed Multimodal Execution & Media QA",
+      model: "Multimodal Worker Fleet",
       items: [
-        "#1 on blind M52-v2 benchmark (58.5 / 60)",
-        "30 / 30 hidden red-team checks passed",
+        "#1 on internal 4-model adversarial eval suite",
+        "Zero-defect red-team verification pass",
         "Frame/audio inspection and multi-file builds"
       ],
       proof: "1.91× faster execution throughput"
     },
     {
       tier: "Tier 2",
-      cost: "<60k ctx CEO",
+      cost: "Control Plane",
       color: "var(--gold)",
-      title: "Thin Architect & Verifier",
-      model: "Gemini Neon",
+      title: "Principal Systems Architect & Cross-Model Verifier",
+      model: "Reasoning Control Plane",
       items: [
         "Orchestrates specs, architecture, and hard debugging",
         "Enforces Builder != Verifier independent audits",
-        "Zero large media reads inside command thread"
+        "Low-latency orchestrator control plane (zero media bloat)"
       ],
-      proof: "Orthogonal P0 cross-model discovery"
+      proof: "Independent cross-model defect discovery"
     },
     {
       tier: "Tier 3",
       cost: "Strategy Only",
       color: "var(--rose)",
-      title: "Unit Economics & Kill Lists",
-      model: "Gemini Carbon",
+      title: "Strategic Unit-Economics & Kill-Gate Auditor",
+      model: "Strategic Audit Tier",
       items: [
         "Multi-engine cost vs throughput bake-off audits",
-        "Portfolio kill lists and architectural trade-offs",
-        "Reserved strictly for high-leverage decisions"
+        "Portfolio kill-gate thresholds and architectural trade-offs",
+        "Reserved strictly for high-leverage capital decisions"
       ],
       proof: "Excluded from routine media QA"
     }
@@ -518,17 +534,17 @@ window.STUDIO_DATA = {
       specs: [
         { k: "Schema Unit", v: "Brand + Cast + World" },
         { k: "Tested Arcs", v: "39 structures" },
-        { k: "Anchor Cost", v: "0 cr Nano Banana 3" },
-        { k: "RTL Support", v: "Native Arabic BiDi" }
+        { k: "Anchor Cost", v: "Fixed Pool Ref" },
+        { k: "Scale Module", v: "Arabic RTL/BiDi" }
       ]
     },
     {
       num: "Layer 02",
       tabName: "Engine Router",
       title: "Anchor-Locked Multi-Engine Router",
-      summary: "Decouples creative scripts from any single video vendor. Jobs dispatch through a scored routing table weighing incremental cost, latency SLA, native WAV audio, and ArcFace identity cosine.",
+      summary: "Decouples creative scripts from any single video vendor. Jobs dispatch through a scored routing table weighing unit cost, latency SLA, native WAV audio, and ArcFace identity cosine.",
       points: [
-        "Google Flow Omni 1.2 (Veo-3) default lane for $0.00 incremental pool runs",
+        "Google Flow Omni 1.2 (Veo-3) default lane for predictable fixed-pool runs",
         "Automated fallback policy to Muse 2 when burst queues exceed SLA thresholds",
         "Queue backpressure via RabbitMQ/Redis workers with idempotent clip receipts"
       ],
@@ -554,25 +570,25 @@ window.STUDIO_DATA = {
       specs: [
         { k: "Gate Codebase", v: "4,370L Python" },
         { k: "Defect Filter", v: "~80% pre-human" },
-        { k: "Blind Audit", v: "92.64 / 100 SHIP" },
+        { k: "Blind Audit", v: "92.64 / 100 Pass" },
         { k: "Quarantine Log", v: "23 TTS blocked" }
       ]
     },
     {
       num: "Layer 04",
       tabName: "FastCut & Dual Output",
-      title: "Timestamp-to-Rust Re-Edit (<6s) & Dual Format",
-      summary: "Human director feedback converts directly into timestamped edit deltas compiled by Rust FastCut in under 6 seconds, emitting both 16:9 cinema masters and 9:16 social cuts with intact Arabic RTL/BiDi captions.",
+      title: "Timestamp-to-Rust Re-Edit (<6s) & 16:9 / Arabic Scale",
+      summary: "Architecture-ready delivery layer converting director feedback into timestamped edit deltas compiled by Rust FastCut in under 6 seconds, scaling the live 9:16 EN/ES factory to 16:9 cinema brand films and native Arabic RTL/BiDi localization.",
       points: [
-        "Single edit manifest renders 16:9 cinema horizontal + 9:16 vertical cuts",
+        "Single edit manifest scales to 16:9 cinema brand films + 9:16 social cuts",
         "Native Arabic cursive ligatures and BiDi isolation for mixed Arabic/Latin scripts",
         "Sub-6s Rust + libass + FFmpeg GPU turnaround enables real-time live review sessions"
       ],
-      specTitle: "Delivery Spec",
+      specTitle: "Scaling Module Spec",
       specs: [
         { k: "Re-Edit Latency", v: "5.58s avg (<6s)" },
-        { k: "Output Ratios", v: "16:9 + 9:16" },
-        { k: "Script Direction", v: "RTL/BiDi + LTR" },
+        { k: "Target Ratios", v: "16:9 + 9:16" },
+        { k: "Localization", v: "Arabic RTL/BiDi" },
         { k: "Codec Target", v: "H.264 +faststart" }
       ]
     }

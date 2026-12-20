@@ -302,6 +302,14 @@ button {
   color: var(--text-secondary);
 }
 
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .pulse-indicator {
   width: 7px;
   height: 7px;
@@ -755,8 +763,15 @@ h2 {
 }
 
 .anchor-pair.portrait-mode {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+}
+
+.anchor-pair.portrait-mode .env-slot img {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
 }
 
 .anchor-frame {
@@ -1273,8 +1288,8 @@ h2 {
 /* Stage 05 Live 9:16 Reel */
 .reel-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .reel-card {
@@ -1697,6 +1712,7 @@ h2 {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+  .reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .winner-metrics { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--border-grid); }
   .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .telemetry-cell:nth-child(even) { border-right: 0; }
