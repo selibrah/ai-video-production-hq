@@ -487,7 +487,7 @@
     if (!grid || !filter) return { render: function () {} };
 
     function pauseOthers(activeVideo) {
-      grid.querySelectorAll("video").forEach((v) => {
+      document.querySelectorAll("video").forEach((v) => {
         if (v !== activeVideo && !v.paused) v.pause();
       });
     }
@@ -787,6 +787,46 @@
     onScroll();
   }
 
+  /* Flagship 16:9 Cinema Film Controls & Hero Jump */
+  function initCinemaFilm() {
+    const stage = document.getElementById("cinema-stage");
+    const video = document.getElementById("cinema-film-video");
+    const playBtn = document.getElementById("cinema-play-btn");
+    const jumpBtn = document.getElementById("cta-cinema-jump");
+    if (!stage || !video || !playBtn) return;
+
+    function startFilm() {
+      document.querySelectorAll("video").forEach((v) => {
+        if (v !== video && !v.paused) v.pause();
+      });
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+
+    playBtn.addEventListener("click", startFilm);
+
+    video.addEventListener("play", () => {
+      stage.classList.add("is-playing");
+      document.querySelectorAll("video").forEach((v) => {
+        if (v !== video && !v.paused) v.pause();
+      });
+    });
+
+    video.addEventListener("ended", () => {
+      stage.classList.remove("is-playing");
+    });
+
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById("cinema-film");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        startFilm();
+      });
+    }
+  }
+
   initChrome();
+  initCinemaFilm();
   applyLanguage(state.lang, false);
 })();

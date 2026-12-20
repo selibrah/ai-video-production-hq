@@ -117,7 +117,8 @@
           </p>
 
           <div class="hero-ctas">
-            <a class="btn-primary" href="#reel" data-i18n="ctaWatchReel">Watch 8-Reel Proof</a>
+            <a class="btn-primary" href="#cinema-film" id="cta-cinema-jump" data-i18n="ctaWatchFilm">Watch 24s Cinema Film</a>
+            <a class="btn-secondary" href="#reel" data-i18n="ctaWatchReel">Watch 8-Reel Proof</a>
             <a class="btn-secondary" href="#blueprint" data-i18n="ctaBlueprint">Inspect Reference Blueprint</a>
           </div>
         </div>
@@ -170,6 +171,38 @@
             <span class="telemetry-note" data-i18n="tmEconNote">Amortized capacity via Flow Omni 1.2</span>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP 16:9 CINEMA FILM -->
+    <section id="cinema-film" class="studio-section alt-surface cinema-section">
+      <div class="container">
+        <div class="section-head cinema-head">
+          <div>
+            <div class="stage-index mono-num" data-i18n="filmEyebrow">FLAGSHIP 16:9 CINEMA SHOWCASE · NATIVE ARABIC</div>
+            <h2 data-i18n="filmTitle">Inside the AI Video Production HQ — 24s Director's Film</h2>
+            <p class="section-desc" data-i18n="filmSubtitle">
+              Single anchor-locked presenter walking live through the 3-stage pipeline: Living Soundstage Morph &rarr; Obsidian Rust FastCut &amp; 6-Gate QA Tunnel &rarr; Blue-Hour Gulf Command Terrace.
+            </p>
+          </div>
+        </div>
+
+        <div class="cinema-bezel">
+          <div class="cinema-stage" id="cinema-stage">
+            <video id="cinema-film-video" controls playsinline preload="metadata" poster="assets/posters/hq-arabic-intro-poster.jpg" src="assets/videos/hq-arabic-intro-16x9.mp4" aria-label="Inside the AI Video Production HQ — 24s Director's Film" data-i18n-aria="filmVideoAria"></video>
+            <button type="button" class="cinema-play-overlay" id="cinema-play-btn" aria-label="Play 24s Director's Film" data-i18n-aria="filmPlayAria">
+              <span class="cinema-play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="cinema-telemetry" aria-label="Cinema film production specs" data-i18n-aria="filmTelemetryAria">
+            <span class="cinema-pill" data-i18n="filmPill1">16:9 Anamorphic</span>
+            <span class="cinema-pill cyan" data-i18n="filmPill2">Google Flow (Omni 1.2)</span>
+            <span class="cinema-pill" data-i18n="filmPill3">3 × 8s Anchor-Locked</span>
+            <span class="cinema-pill lime" data-i18n="filmPill4">Native Executive Arabic</span>
+          </div>
+        </div>
       </div>
     </section>
 
