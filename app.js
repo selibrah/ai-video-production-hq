@@ -703,6 +703,13 @@
       }
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+      const key = node.dataset.i18nAlt;
+      if (ui[key] !== undefined) {
+        node.setAttribute("alt", ui[key]);
+      }
+    });
+
     syncLangToggles(next, ui);
 
     try {

@@ -114,7 +114,7 @@
           </p>
 
           <p class="hero-stack" data-i18n="heroStack">
-            Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.
+            Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, 0.36ms Rust CDP control plane, 2,951-line invariant linter, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.
           </p>
 
           <div class="hero-ctas">
@@ -201,7 +201,7 @@
             <span class="cinema-pill" data-i18n="filmPill1">16:9 Anamorphic</span>
             <span class="cinema-pill cyan" data-i18n="filmPill2">Google Flow (Omni 1.2)</span>
             <span class="cinema-pill" data-i18n="filmPill3">3 × 8s Anchor-Locked</span>
-            <span class="cinema-pill lime" data-i18n="filmPill4">Native Executive Arabic</span>
+            <span class="cinema-pill lime" data-i18n="filmPill4">Single-Pass Arabic Audio</span>
           </div>
         </div>
       </div>
@@ -224,6 +224,14 @@
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lang="EN" data-i18n="filterEn3">EN · 3</button>
           </div>
         </div>
+
+        <figure class="editorial-plate">
+          <img src="assets/images/viz-anchor-split.jpg" alt="Prompt Chaos vs. Identity Anchor Lock editorial comparison plate" data-i18n-alt="plate1Alt" width="1280" height="720" loading="lazy">
+          <figcaption class="plate-caption">
+            <span class="plate-tag mono-num" data-i18n="plate1Tag">PLATE 01</span>
+            <span class="plate-title" data-i18n="plate1Title">Prompt Chaos vs. Identity Anchor Lock</span>
+          </figcaption>
+        </figure>
 
         <div class="cast-layout">
           <div class="cast-roster" id="cast-roster" role="listbox" aria-label="Active character roster" data-i18n-aria="castRosterAria">
@@ -378,6 +386,14 @@
           </div>
         </div>
 
+        <figure class="editorial-plate">
+          <img src="assets/images/viz-fastcut-qa.jpg" alt="5.58s Rust and C FastCut Assembly Rail and 6 Optical QA Gates editorial plate" data-i18n-alt="plate2Alt" width="1280" height="720" loading="lazy">
+          <figcaption class="plate-caption">
+            <span class="plate-tag mono-num" data-i18n="plate2Tag">PLATE 02</span>
+            <span class="plate-title" data-i18n="plate2Title">5.58s Rust+C Assembly Rail &amp; 6 Optical QA Gates</span>
+          </figcaption>
+        </figure>
+
         <div class="engine-qa-grid">
           <div class="panel-console speed-panel">
             <div class="panel-header">
@@ -462,15 +478,15 @@
         <div class="callout-maturity" role="note">
           <div class="callout-icon maturity mono-num" aria-hidden="true" data-i18n="qaMaturityTag">PROD TRUTH</div>
           <div class="callout-copy">
-            <strong data-i18n="qaMaturityStrong">Production Maturity: Why brittle Whisper ASR and curved-surface OCR were retired in favor of SHA-256-bound Independent Blind Multimodal Watch+Listen.</strong>
+            <strong data-i18n="qaMaturityStrong">Hard Production Telemetry: 18/18 Rust+C FastCut stress runs verified at 5.58s average with SHA-256-bound blind QA.</strong>
             <p data-i18n="qaMaturityBody">
-              Legacy Whisper ASR triggered bilingual ES/EN false-blocks and raw OCR choked on curved jar labels. Today, deterministic FastCut validation (Rust fastcut_validator.rs 6/6 schema locks, C libass RGBA pipe, .otio.json, EBU R128 loudnorm) pairs with SHA-256-bound Blind Multimodal QA (92.64/100 mean; &gt;= 85/100 gate), keeping Remotion strictly as a frozen fallback.
+              Across 18/18 assembly stress runs, Rust (fastcut_validator.rs 6/6 locks) + C libass RGBA + .otio.json + EBU R128 loudnorm averaged 5.58s (~7× faster than frozen Remotion), achieving a 92.64/100 blind multimodal mean (&gt;= 85/100 gate) with 23 defective TTS renders quarantined automatically and every master bound to a SHA-256 receipt.
             </p>
           </div>
         </div>
 
         <a class="chapter-bridge" href="#reel">
-          <span class="bridge-copy" data-i18n="bridge04">Architecture diagrams are cheap. Here is what actually came out of the machine and survived real audiences.</span>
+          <span class="bridge-copy" data-i18n="bridge04">Diagrams are easy on slides. To prove the factory survives real-world friction, we threw it into the hardest CPG physics torture test: curved product jars, rapid bilingual dialogue, and unforgiving live social feeds.</span>
           <span class="bridge-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7.5l5 5 5-5"/></svg></span>
         </a>
       </div>
@@ -484,7 +500,7 @@
             <div class="stage-index mono-num" data-i18n="s05Stage">Stage 05</div>
             <h2 data-i18n="s05Title">Live Curated 9:16 Reel &amp; Organic Traction</h2>
             <p class="section-desc" data-i18n="s05Desc">
-              Most AI portfolios showcase silent 4-second mood shots because nobody asked them to do real commercial work. Below are eight shipped spots — real dialogue, real product handling, real multi-scene continuity — totaling 2,116,254 organic views.
+              Most AI reels show silent 4-second mood B-roll. Below is the hardest commercial CPG physics torture test — curved product handling, rapid bilingual dialogue, and multi-scene continuity — surviving 2,116,254 unforgiving organic views.
             </p>
           </div>
           <div class="filter-group" role="tablist" aria-label="Filter video reel by language" data-i18n-aria="reelFilterAria" id="reel-filter">

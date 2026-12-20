@@ -31,7 +31,7 @@ window.STUDIO_I18N = {
       heroTitleLine1: "Everyone can generate one cool AI clip.",
       heroTitleLine2: "Making the same face show up twice without melting is engineering.",
       heroLead: "So I stopped chasing viral prompts and built a real production factory. Same cast. Same rooms. Eight engines stress-tested head-to-head. A 5.58s Rust + C assembly line. And a QA system forged after brittle automation tools failed us in production.",
-      heroStack: "Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.",
+      heroStack: "Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, 0.36ms Rust CDP control plane, 2,951-line invariant linter, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.",
       ctaWatchFilm: "Watch 24s Cinema Film",
       ctaWatchReel: "Watch 8-Reel Proof",
       ctaBlueprint: "Inspect Reference Blueprint",
@@ -45,7 +45,7 @@ window.STUDIO_I18N = {
       filmPill1: "16:9 Anamorphic",
       filmPill2: "Google Flow (Omni 1.2)",
       filmPill3: "3 × 8s Anchor-Locked",
-      filmPill4: "Native Executive Arabic",
+      filmPill4: "Single-Pass Arabic Audio",
 
       schematicAria: "Interactive 7-stage pipeline schematic",
       schematicTitle: "End-to-End Production Signal",
@@ -82,6 +82,12 @@ window.STUDIO_I18N = {
       amWorldLabel: "Persistent World",
       stripCapLeft: "Quick-select active cast (portrait anchors)",
       stripCapRight: "8 active · 0 retired",
+      plate1Tag: "PLATE 01",
+      plate1Title: "Prompt Chaos vs. Identity Anchor Lock",
+      plate1Alt: "Prompt Chaos vs. Identity Anchor Lock editorial comparison plate",
+      plate2Tag: "PLATE 02",
+      plate2Title: "5.58s Rust+C Assembly Rail & 6 Optical QA Gates",
+      plate2Alt: "5.58s Rust and C FastCut Assembly Rail and 6 Optical QA Gates editorial plate",
       thumbsAria: "All 8 active character portraits",
 
       s03Stage: "Stage 03",
@@ -112,7 +118,7 @@ window.STUDIO_I18N = {
       s04Stage: "Stage 04",
       s04Title: "FastCut Rust/C Engine & 6-Gate PreShipMediaQAGate",
       s04Desc: "Let's be honest about what failed first. Early browser renders crawled, so we rebuilt assembly in Rust + C libass + FFmpeg GPU down to 5.58s. Then our first QA tools betrayed us: Whisper false-blocked bilingual brand names, and optical OCR panicked whenever a label curved around a bottle. We retired both from blocking — replacing them with SHA-256-bound independent multimodal models that watch and listen to every finished MP4 like a ruthless human editor.",
-      bridge04: "Architecture diagrams are cheap. Here is what actually came out of the machine and survived real audiences.",
+      bridge04: "Diagrams are easy on slides. To prove the factory survives real-world friction, we threw it into the hardest CPG physics torture test: curved product jars, rapid bilingual dialogue, and unforgiving live social feeds.",
       speedTitle: "Render Speed Benchmark",
       speedBadge: "18/18 Stress Tests",
       sbRemotionLabel: "Remotion (Chromium React)",
@@ -133,12 +139,12 @@ window.STUDIO_I18N = {
       quarantineBadge: "23 quarantined",
       quarantineText: "Defective TTS voice renders caught and blocked automatically before shipping.",
       qaMaturityTag: "PROD TRUTH",
-      qaMaturityStrong: "Production Maturity: Why brittle Whisper ASR and curved-surface OCR were retired in favor of SHA-256-bound Independent Blind Multimodal Watch+Listen.",
-      qaMaturityBody: "Legacy Whisper ASR triggered bilingual ES/EN false-blocks and raw OCR choked on curved jar labels. Today, deterministic FastCut validation (Rust fastcut_validator.rs 6/6 schema locks, C libass RGBA pipe, .otio.json, EBU R128 loudnorm) pairs with SHA-256-bound Blind Multimodal QA (92.64/100 mean; >= 85/100 gate), keeping Remotion strictly as a frozen fallback.",
+      qaMaturityStrong: "Hard Production Telemetry: 18/18 Rust+C FastCut stress runs verified at 5.58s average with SHA-256-bound blind QA.",
+      qaMaturityBody: "Across 18/18 assembly stress runs, Rust (fastcut_validator.rs 6/6 locks) + C libass RGBA + .otio.json + EBU R128 loudnorm averaged 5.58s (~7× faster than frozen Remotion), achieving a 92.64/100 blind multimodal mean (>= 85/100 gate) with 23 defective TTS renders quarantined automatically and every master bound to a SHA-256 receipt.",
 
       s05Stage: "Stage 05",
       s05Title: "Live Curated 9:16 Reel & Organic Traction",
-      s05Desc: "Most AI portfolios showcase silent 4-second mood shots because nobody asked them to do real commercial work. Below are eight shipped spots — real dialogue, real product handling, real multi-scene continuity — totaling 2,116,254 organic views.",
+      s05Desc: "Most AI reels show silent 4-second mood B-roll. Below is the hardest commercial CPG physics torture test — curved product handling, rapid bilingual dialogue, and multi-scene continuity — surviving 2,116,254 unforgiving organic views.",
       bridge05: "No single human can babysit this manually. So I built the command room around one non-negotiable rule: the builder never grades its own homework.",
       reelFilterAria: "Filter video reel by language",
       fbViewsLabel: "Total Fleet Views",
@@ -395,7 +401,7 @@ window.STUDIO_I18N = {
         costSort: 0.96,
         costBar: 30,
         costColor: "var(--gold)",
-        speedLabel: "⟦134s⟧",
+        speedLabel: "134s",
         speedSort: 134,
         speedBar: 32,
         idLabel: "0.9808",
@@ -509,7 +515,7 @@ window.STUDIO_I18N = {
         costSort: 3.23,
         costBar: 100,
         costColor: "var(--rose)",
-        speedLabel: "⟦132s⟧",
+        speedLabel: "132s",
         speedSort: 132,
         speedBar: 31,
         idLabel: "0.9633",
@@ -659,8 +665,8 @@ window.STUDIO_I18N = {
         model: "Rust + C (libass) + FFmpeg Binaries",
         items: [
           "fastcut_validator.rs (6/6 strict schema locks) + .otio.json",
-          "EBU R128 2-pass loudnorm, ASS/SRT hygiene & dHash checks",
-          "SHA-256-bound verification receipts (<8 KB live snapshot)"
+          "station_arch_linter (2,951-line architectural invariant linter)",
+          "EBU R128 2-pass loudnorm, ASS/SRT hygiene, dHash & SHA-256 receipts (<8 KB snapshot)"
         ],
         proof: "100% exact · zero hallucinations"
       },
@@ -684,9 +690,9 @@ window.STUDIO_I18N = {
         title: "Principal Systems Architect & Cross-Model Verifier",
         model: "Reasoning Control Plane",
         items: [
-          "Orchestrates specs, architecture, and hard debugging",
-          "Enforces Builder != Verifier independent audits",
-          "Low-latency orchestrator control plane (zero media bloat)"
+          "0.36ms Rust CDP browser orchestration plane (separate from zero-Chrome Rust+C FastCut)",
+          "Enforces Builder != Verifier independent cross-model audits",
+          "Low-latency control plane orchestrating specs, state, and debugging (zero media bloat)"
         ],
         proof: "Independent cross-model defect discovery"
       },
@@ -810,9 +816,9 @@ window.STUDIO_I18N = {
 
       heroEyebrow: "سفيان الإبراهيمي · مهندس أنظمة إنتاج الفيديو بالذكاء الاصطناعي ومخرج تقني · أكثر من ⟦6⟧ سنوات في الأنظمة الموزّعة",
       heroTitleLine1: "أي شخص يولّد مقطع فيديو مبهر بالذكاء الاصطناعي.",
-      heroTitleLine2: "لكن جعل الشخصية نفسها تظهر مرتين دون أن يذوب وجهها… هذه هندسة.",
-      heroLead: "لذلك توقفت عن مطاردة البرومبتات العشوائية وبنيت مصنع إنتاج حقيقي: نفس الشخصيات، نفس الغرف، ثمانية محركات تحت الاختبار المباشر، خط تجميع بـ ⟦Rust + C⟧ في ⟦5.58s⟧، وفحص جودة بُني بعد أن خذلتنا الأدوات التقليدية في الإنتاج.",
-      heroStack: "مبني على ⟦Node.js⟧ و⟦NestJS⟧ و⟦TypeScript⟧ و⟦Rust⟧ و⟦C (libass)⟧ و⟦FFmpeg⟧ و⟦ClickHouse⟧ و⟦RabbitMQ/Redis⟧ و⟦Google Flow Omni 1.2⟧ وبوابة ⟦PreShipMediaQAGate⟧ — جاهز للإنتاج الفوري باللغتين الإنجليزية والإسبانية، ومُهندس للتوسع المؤسسي نحو ⟦16:9⟧ واللغة العربية (⟦RTL/BiDi⟧).",
+      heroTitleLine2: "لكن جعل الشخصية نفسها تظهر مرتين دون أن تتشوّه ملامحها… هذه هندسة.",
+      heroLead: "لذلك توقفت عن مطاردة الأوامر النصية العشوائية وبنيت مصنع إنتاج حقيقي: نفس الشخصيات، نفس الغرف، ثمانية محركات تحت الاختبار المباشر، خط تجميع بـ ⟦Rust + C⟧ في ⟦5.58s⟧، وفحص جودة بُني بعد أن خذلتنا الأدوات التقليدية في الإنتاج.",
+      heroStack: "مبني على ⟦Node.js⟧ و⟦NestJS⟧ و⟦TypeScript⟧ و⟦Rust⟧ و⟦C (libass)⟧ و⟦FFmpeg⟧ و⟦ClickHouse⟧ و⟦RabbitMQ/Redis⟧ و⟦Google Flow Omni 1.2⟧، ومنصة تحكّم ⟦0.36ms Rust CDP⟧، ومدقّق ثوابت معمارية من ⟦2,951⟧ سطراً، وبوابة ⟦PreShipMediaQAGate⟧ — جاهز للإنتاج الفوري باللغتين الإنجليزية والإسبانية، ومُهندس للتوسع المؤسسي نحو ⟦16:9⟧ واللغة العربية (⟦RTL/BiDi⟧).",
       ctaWatchFilm: "شاهد الفيلم السينمائي (⟦24⟧ ثانية)",
       ctaWatchReel: "شاهد النماذج الثمانية الإنتاجية",
       ctaBlueprint: "استعرض المخطط المرجعي",
@@ -826,7 +832,7 @@ window.STUDIO_I18N = {
       filmPill1: "سينمائي ⟦16:9⟧",
       filmPill2: "⟦Google Flow (Omni 1.2)⟧",
       filmPill3: "⟦3 × 8s⟧ هوية مثبّتة",
-      filmPill4: "عربية تنفيذية أصلية",
+      filmPill4: "صوت عربي من التمريرة الأولى",
 
       schematicAria: "مخطط مسار الإنتاج التفاعلي من 7 مراحل",
       schematicTitle: "مسار الإشارة الإنتاجية المتكامل",
@@ -846,8 +852,8 @@ window.STUDIO_I18N = {
 
       s01Stage: "المرحلتان ⟦01–02⟧",
       s01Title: "الشخصيات والعوالم الإنتاجية الثابتة",
-      s01Desc: "إذا كنت تكتب وصف الشخصية من الصفر كل صباح، فأنت لا تبني علامة تجارية — أنت تلعب ماكينة حظ. لذلك قلبنا المعادلة: نثبّت الوجه والغرفة أولاً، ثم نكتب المشهد.",
-      bridge02: "جميل — الآن لديك ثماني شخصيات مقنعة تعيش في ثمانية عوالم ثابتة. الفخ التالي؟ اختيار محرك التوليد الذي يحييهم دون حرق الميزانية.",
+      s01Desc: "إذا كنت تكتب وصف الشخصية من الصفر كل صباح، فأنت لا تبني علامة تجارية — أنت تلعب مقامرة عشوائية. لذلك قلبنا المعادلة: نثبّت الوجه والغرفة أولاً، ثم نكتب المشهد.",
+      bridge02: "الآن — لديك ثماني شخصيات مقنعة تعيش في ثمانية عوالم ثابتة. الفخ التالي؟ اختيار محرك التوليد الذي يحييهم دون حرق الميزانية.",
       castFilterAria: "تصفية الشخصيات حسب اللغة",
       filterAll8: "الكل · ⟦8⟧",
       filterEs5: "إسباني · ⟦5⟧",
@@ -863,6 +869,12 @@ window.STUDIO_I18N = {
       amWorldLabel: "العالم الإنتاجي الثابت",
       stripCapLeft: "اختيار سريع لطاقم الشخصيات النشطة (مراجع الوجه)",
       stripCapRight: "⟦8⟧ نشطة · ⟦0⟧ متقاعدة",
+      plate1Tag: "لوحة ⟦01⟧",
+      plate1Title: "فوضى التلقين العشوائي مقابل تثبيت الهوية والعالم",
+      plate1Alt: "مقارنة بين فوضى التلقين العشوائي وتثبيت الهوية والعالم",
+      plate2Tag: "لوحة ⟦02⟧",
+      plate2Title: "خط تجميع ⟦Rust + C⟧ بزمن ⟦5.58s⟧ وبوابات الفحص الست",
+      plate2Alt: "خط تجميع Rust وC بزمن 5.58 ثانية وبوابات الفحص الضوئي الست",
       thumbsAria: "جميع صور الشخصيات الثماني النشطة",
 
       s03Stage: "المرحلة ⟦03⟧",
@@ -892,8 +904,8 @@ window.STUDIO_I18N = {
 
       s04Stage: "المرحلة ⟦04⟧",
       s04Title: "محرك ⟦FastCut⟧ بلغة ⟦Rust⟧ و⟦C⟧ وبوابات الفحص الست ⟦(PreShipMediaQAGate)⟧",
-      s04Desc: "لنكن صريحين حول ما فشل أولاً. الرندر التقليدي كان بطيئاً جداً، فأعدنا بناء خط التجميع بـ ⟦Rust + C libass + FFmpeg GPU⟧ حتى وصل إلى ⟦5.58s⟧. ثم خذلتنا أدوات الفحص التقليدية: كان ⟦Whisper⟧ يرفض الكلمات ثنائية اللغة بالخطأ، وكان ⟦OCR⟧ يرتبك كلما انحنى الملصق على العبوة. فتقاعدنا من حظرهما، واستبدلناهما بمراجعة مستقلة متعددة الوسائط مربوطة ببصمة ⟦SHA-256⟧ تشاهد وتسمع كل فيديو جاهز بعين وأذن مخرج صارم.",
-      bridge04: "الرسوم المعمارية رخيصة. إليك ما خرج فعلاً من الآلة ونجا أمام جمهور حقيقي.",
+      s04Desc: "لنكن صريحين حول ما فشل أولاً. الرندر التقليدي كان بطيئاً جداً، فأعدنا بناء خط التجميع بـ ⟦Rust + C libass + FFmpeg GPU⟧ حتى وصل إلى ⟦5.58s⟧. ثم خذلتنا أدوات الفحص التقليدية: كان ⟦Whisper⟧ يرفض الكلمات ثنائية اللغة بالخطأ، وكان ⟦OCR⟧ يرتبك كلما انحنى الملصق على العبوة. فأخرجناهما من بوابة الحظر، واستبدلناهما بمراجعة مستقلة متعددة الوسائط مربوطة ببصمة ⟦SHA-256⟧ تشاهد وتسمع كل فيديو جاهز بعين وأذن مخرج صارم.",
+      bridge04: "الرسوم المعمارية سهلة على الورق. ولإثبات صمود المصنع، أخضعناه لأصعب اختبار إجهاد تجاري واقعي: عبوات منتجات منحنية، وحوار سريع ثنائي اللغة، وجمهور عضوي لا يجامل.",
       speedTitle: "اختبار سرعة التجميع والتصدير",
       speedBadge: "اجتياز ⟦18/18⟧ اختبار إجهاد",
       sbRemotionLabel: "⟦Remotion (Chromium React)⟧",
@@ -914,12 +926,12 @@ window.STUDIO_I18N = {
       quarantineBadge: "عزل ⟦23⟧ حالة",
       quarantineText: "تم رصد وعزل ⟦23⟧ مقطعاً صوتياً معيباً (⟦TTS⟧) تلقائياً قبل مرحلة النشر.",
       qaMaturityTag: "حقيقة الإنتاج",
-      qaMaturityStrong: "نضج معماري: لماذا تم استبعاد ⟦Whisper ASR⟧ الهشّ و⟦OCR⟧ الأسطح المنحنية لصالح المراجعة العمياء متعددة الوسائط المرتبطة ببصمة ⟦SHA-256⟧.",
-      qaMaturityBody: "تسبّب ⟦Whisper ASR⟧ سابقاً في حظرٍ خاطئ للنطق ثنائي اللغة (⟦ES/EN⟧)، كما فشل ⟦OCR⟧ الخام مع الملصقات المنحنية على العبوات. تفصل المنظومة الحالية بين التحقق الحتمي (⟦Rust fastcut_validator.rs⟧ بأقفال ⟦6/6⟧، وأنبوب ⟦C libass RGBA⟧، ومخطط ⟦.otio.json⟧، ومعايرة ⟦EBU R128 loudnorm⟧) وبين فحص المراجعة العمياء بالمشاهدة والاستماع المرتبط ببصمة ⟦SHA-256⟧ (متوسط ⟦92.64/100⟧ وعتبة نجاح ⟦>= 85/100⟧) مع الإبقاء على ⟦Remotion⟧ كخيار احتياطي مجمّد.",
+      qaMaturityStrong: "قياسات الإنتاج الفعلية: اجتياز ⟦18/18⟧ اختبار إجهاد لمحرك ⟦Rust+C FastCut⟧ بمتوسط ⟦5.58s⟧ وتدقيق أعمى موثّق ببصمة ⟦SHA-256⟧.",
+      qaMaturityBody: "عبر ⟦18/18⟧ تشغيل إجهاد متكامل، حقّق ⟦Rust (fastcut_validator.rs 6/6)⟧ + ⟦C libass RGBA⟧ + ⟦.otio.json⟧ + ⟦EBU R128 loudnorm⟧ متوسط ⟦5.58s⟧ (أسرع بـ ⟦~7×⟧ من ⟦Remotion⟧ المجمّد)، ومتوسط تدقيق أعمى ⟦92.64/100⟧ (عتبة النجاح ⟦>= 85/100⟧) مع عزل ⟦23⟧ مقطع ⟦TTS⟧ معيب تلقائياً وربط كل نسخة بإيصال ⟦SHA-256⟧.",
 
       s05Stage: "المرحلة ⟦05⟧",
       s05Title: "معرض الأعمال العمودية ⟦9:16⟧ والانتشار العضوي",
-      s05Desc: "معظم ملفات الأعمال بالذكاء الاصطناعي تعرض لقطات صامتة مدتها ⟦4s⟧ لأن أحداً لم يطلب منها عملاً تجارياً حقيقياً. هنا ثمانية أعمال فعلية خرجت إلى الجمهور — حوار طبيعي، تعامل حقيقي مع المنتج، واستمرارية متعددة المشاهد — حققت ⟦2,116,254⟧ مشاهدة عضوية.",
+      s05Desc: "معظم ملفات الأعمال بالذكاء الاصطناعي تكتفي بلقطات صامتة مدتها ⟦4s⟧. هنا أصعب اختبار إجهاد واقعي لفيزياء المنتجات الاستهلاكية (⟦CPG⟧) — إمساك عبوات منحنية، وحوار سريع ثنائي اللغة، واستمرارية متعددة المشاهد — أمام ⟦2,116,254⟧ مشاهدة عضوية لا تجامل.",
       bridge05: "لا يمكن لشخص واحد مراقبة كل هذا يدوياً. لذا بُنيت غرفة القيادة حول قاعدة واحدة غير قابلة للتفاوض: من يبني لا يصحّح ورقة امتحانه بنفسه.",
       reelFilterAria: "تصفية معرض الفيديو حسب اللغة",
       fbViewsLabel: "إجمالي مشاهدات الأسطول",
@@ -952,7 +964,7 @@ window.STUDIO_I18N = {
       bpNode4: "إعادة المونتاج بـ ⟦Rust⟧ (⟦<6s⟧) وإخراج مزدوج",
 
       footerEyebrow: "الهندسة والإخراج التقني المباشر",
-      footerHook: "إذا كنت تبني استوديو علامات تجارية حقيقي بالذكاء الاصطناعي — وليس مجرد تجربة برومبتات — يسعدني أن نتحدث.",
+      footerHook: "إذا كنت تبني استوديو علامات تجارية حقيقي بالذكاء الاصطناعي — وليس مجرد تجربة تلقين نصي — يسعدني أن نتحدث.",
       footerBio: "متاح لتصميم وبناء أنظمة إنتاج الفيديو بالذكاء الاصطناعي المثبّتة بالهوية، ومسارات التوجيه متعددة المحركات، ومنظومات الفحص الحتمية، ومراكز القيادة المُدارة بالوكلاء.",
       footerLangs: "العربية لغة أم (⟦RTL/BiDi⟧) · الإنجليزية (⟦C1⟧) · الفرنسية (⟦C1⟧)",
       ccEmailLabel: "تواصل عبر البريد",
@@ -1176,7 +1188,7 @@ window.STUDIO_I18N = {
         costSort: 0.96,
         costBar: 30,
         costColor: "var(--gold)",
-        speedLabel: "⟦134s⟧",
+        speedLabel: "134s",
         speedSort: 134,
         speedBar: 32,
         idLabel: "0.9808",
@@ -1290,7 +1302,7 @@ window.STUDIO_I18N = {
         costSort: 3.23,
         costBar: 100,
         costColor: "var(--rose)",
-        speedLabel: "⟦132s⟧",
+        speedLabel: "132s",
         speedSort: 132,
         speedBar: 31,
         idLabel: "0.9633",
@@ -1440,8 +1452,8 @@ window.STUDIO_I18N = {
         model: "ملفات تنفيذية محلية ⟦Rust + C (libass) + FFmpeg⟧",
         items: [
           "محقق ⟦fastcut_validator.rs⟧ (⟦6/6⟧ أقفال) ومخطط ⟦.otio.json⟧",
-          "معايرة ⟦EBU R128 loudnorm⟧، ونظافة ⟦ASS/SRT⟧، وفحوصات ⟦dHash⟧",
-          "إيصالات تحقق موثّقة ببصمة ⟦SHA-256⟧ (لقطة حالة ⟦<8 KB⟧)"
+          "مدقّق الثوابت المعمارية ⟦station_arch_linter⟧ (⟦2,951⟧ سطراً)",
+          "معايرة ⟦EBU R128⟧، ونظافة ⟦ASS/SRT⟧، وفحوصات ⟦dHash⟧ وإيصالات ⟦SHA-256⟧ (لقطة ⟦<8 KB⟧)"
         ],
         proof: "دقة ⟦100%⟧ · صفر هلوسات"
       },
@@ -1465,9 +1477,9 @@ window.STUDIO_I18N = {
         title: "مهندس الأنظمة الرئيسي والمُدقّق العابر للنماذج",
         model: "مستوى التحكّم والاستدلال",
         items: [
-          "تنسيق المواصفات والهيكلة المعمارية وحل الأعطال المعقّدة",
-          "فرض فصل الأدوار (الباني ≠ المُدقّق) لتدقيق مستقل",
-          "طبقة تحكّم منخفضة الكمون خالية من تضخّم الوسائط"
+          "طبقة تنسيق متصفح ⟦0.36ms Rust CDP⟧ (مفصولة عن تصدير ⟦Rust+C FastCut⟧ الخالي من ⟦Chrome⟧)",
+          "فرض فصل الأدوار (الباني ≠ المُدقّق) لتدقيق مستقل عابر للنماذج",
+          "طبقة تحكّم منخفضة الكمون للمواصفات والحالة وحل الأعطال دون تضخّم الوسائط"
         ],
         proof: "اكتشاف مستقل للثغرات عبر نموذج مغاير"
       },
