@@ -1273,6 +1273,29 @@ h2 {
   font-weight: 500;
 }
 
+.callout-maturity {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+  border: 1px solid rgba(0, 240, 255, 0.30);
+  border-inline-start: 4px solid var(--cyan);
+  border-radius: var(--r-panel);
+  background: rgba(0, 240, 255, 0.045);
+}
+.callout-icon.maturity {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  border-inline-end-color: rgba(0, 240, 255, 0.25);
+}
+html[lang="ar"] .callout-icon.maturity {
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+
 /* Stage 04 FastCut & QA */
 .engine-qa-grid {
   display: grid;
@@ -1379,8 +1402,10 @@ h2 {
 }
 .gate-tab.active .gt-num { color: var(--lime); }
 .gt-name {
+  display: block;
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 12.5px;
+  line-height: 1.3;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -1926,7 +1951,7 @@ h2 {
   .hq-stack { grid-template-columns: 1fr; }
   .separation-banner { grid-template-columns: 1fr; text-align: start; }
   .sep-wall { width: 36px; height: 36px; }
-  .callout-rose { grid-template-columns: 1fr; gap: 10px; }
+  .callout-rose, .callout-maturity { grid-template-columns: 1fr; gap: 10px; }
   .callout-icon { border-inline-end: 0; padding-inline-end: 0; padding-bottom: 8px; border-bottom: 1px solid rgba(244, 63, 94, 0.28); }
   .roster-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .telemetry-strip { grid-template-columns: 1fr; }

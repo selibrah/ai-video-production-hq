@@ -113,7 +113,7 @@
           </p>
 
           <p class="hero-stack" data-i18n="heroStack">
-            Built on Node.js, NestJS, TypeScript, Rust, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and Python Vision v4 — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.
+            Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.
           </p>
 
           <div class="hero-ctas">
@@ -360,9 +360,9 @@
         <div class="section-head">
           <div>
             <div class="stage-index mono-num" data-i18n="s04Stage">Stage 04</div>
-            <h2 data-i18n="s04Title">FastCut Rust Engine &amp; 6-Gate PreShipMediaQAGate</h2>
+            <h2 data-i18n="s04Title">FastCut Rust/C Engine &amp; 6-Gate PreShipMediaQAGate</h2>
             <p class="section-desc" data-i18n="s04Desc">
-              Replacing browser-based frame compositing with a native Rust + libass + FFmpeg GPU assembler cut render time ~7× while a 4,370-line deterministic Python gate blocks broken audio, identity drift, and caption errors before human review.
+              Replacing browser-based frame compositing with Rust (fastcut_validator.rs 6/6 strict schema locks), a C libass RGBA subtitle pipe, FFmpeg GPU, 2-pass EBU R128 loudnorm, and .otio.json timelines cut render time ~7× (legacy Remotion kept as frozen fallback) while SHA-256-bound PreShipMediaQAGate blocks broken audio, identity drift, and subtitle errors before human review.
             </p>
           </div>
         </div>
@@ -391,7 +391,7 @@
               </div>
               <div class="speed-row winner-row">
                 <div class="speed-label">
-                  <span dir="ltr">FastCut v1 (Rust + libass + FFmpeg GPU)</span>
+                  <span dir="ltr">FastCut v1 (Rust + C libass + FFmpeg GPU)</span>
                   <span class="mono-num cyan" data-i18n="sbFastcutVal">5.58s avg</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill cyan" style="width: 14.2%"></div></div>
@@ -420,10 +420,10 @@
           <div class="panel-console qa-panel">
             <div class="panel-header">
               <span class="panel-title" data-i18n="qaTitle">PreShipMediaQAGate · 6 Fail-Closed Gates</span>
-              <span class="panel-badge lime" data-i18n="qaBadge">4,370L Python</span>
+              <span class="panel-badge lime" data-i18n="qaBadge">Rust + C + SHA-256</span>
             </div>
 
-            <div class="gate-grid" role="tablist" aria-label="Inspect Vision v4 QA gates" data-i18n-aria="qaTabsAria" id="qa-gate-tabs">
+            <div class="gate-grid" role="tablist" aria-label="Inspect PreShipMediaQAGate checks" data-i18n-aria="qaTabsAria" id="qa-gate-tabs">
               <!-- Populated by app.js -->
             </div>
 
@@ -432,12 +432,12 @@
                 <span class="gate-insp-code mono-num" id="gi-code">GATE 01</span>
                 <span class="gate-insp-status mono-num" id="gi-status" data-i18n="giStatus">FAIL-CLOSED</span>
               </div>
-              <h3 id="gi-name" dir="ltr">ArcFace</h3>
-              <p class="gate-role" id="gi-role">Facial identity lock across every beat transition</p>
-              <p class="gate-desc" id="gi-desc">Computes embedding cosine similarity between each rendered video frame and its reference persona anchor, blocking drift below threshold before assembly ships.</p>
+              <h3 id="gi-name" dir="ltr">FFmpeg / EBU R128</h3>
+              <p class="gate-role" id="gi-role">Stream, 9:16 &amp; Loudness Guard</p>
+              <p class="gate-desc" id="gi-desc">Runs ffprobe/ffmpeg frozen-frame detection and 2-pass EBU R128 loudnorm targeting TP &lt;= -1.0 dBTP post-AAC so shipped masters meet broadcast loudness and geometry specs.</p>
               <div class="gate-metric-line">
                 <span class="spec-label" data-i18n="giMetricLabel">Verified Signal</span>
-                <span class="mono-num cyan" id="gi-metric">0.9845 cosine on Flow Omni 1.2</span>
+                <span class="mono-num cyan" id="gi-metric">TP &lt;= -1.0 dBTP post-AAC</span>
               </div>
             </div>
 
@@ -445,6 +445,16 @@
               <span class="mono-num rose" data-i18n="quarantineBadge">23 quarantined</span>
               <span data-i18n="quarantineText">Defective TTS voice renders caught and blocked automatically before shipping.</span>
             </div>
+          </div>
+        </div>
+
+        <div class="callout-maturity" role="note">
+          <div class="callout-icon maturity mono-num" aria-hidden="true" data-i18n="qaMaturityTag">PROD TRUTH</div>
+          <div class="callout-copy">
+            <strong data-i18n="qaMaturityStrong">Production Maturity: Why brittle Whisper ASR and curved-surface OCR were retired in favor of SHA-256-bound Independent Blind Multimodal Watch+Listen.</strong>
+            <p data-i18n="qaMaturityBody">
+              Legacy Whisper ASR triggered bilingual ES/EN false-blocks and raw OCR choked on curved jar labels. Today, deterministic FastCut validation (Rust fastcut_validator.rs 6/6 schema locks, C libass RGBA pipe, .otio.json, EBU R128 loudnorm) pairs with SHA-256-bound Blind Multimodal QA (92.64/100 mean; &gt;= 85/100 gate), keeping Remotion strictly as a frozen fallback.
+            </p>
           </div>
         </div>
       </div>

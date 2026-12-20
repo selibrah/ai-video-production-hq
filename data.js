@@ -31,7 +31,7 @@ window.STUDIO_I18N = {
       heroExp: "6+ yrs Backend & Distributed Systems",
       heroTitle: "AI Production Systems Architect & Video Director",
       heroLead: "I engineer deterministic, anchor-locked 9:16 bilingual (EN / ES) AI video factories that replace prompt-box gambling with repeatable character worlds, a 5.58s Rust renderer, and fail-closed Vision QA.",
-      heroStack: "Built on Node.js, NestJS, TypeScript, Rust, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and Python Vision v4 — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.",
+      heroStack: "Built on Node.js, NestJS, TypeScript, Rust, C (libass), FFmpeg, ClickHouse, RabbitMQ/Redis, Google Flow Omni 1.2, and PreShipMediaQAGate — engineered for EN / ES production today and multi-brand 16:9 + Arabic (RTL/BiDi) scaling.",
       ctaWatchFilm: "Watch 24s Cinema Film",
       ctaWatchReel: "Watch 8-Reel Proof",
       ctaBlueprint: "Inspect Reference Blueprint",
@@ -108,8 +108,8 @@ window.STUDIO_I18N = {
       calloutBody: "Studio reliability does not come from chasing a better prompt box. It comes from ⟪Anchor-First Identity Lock⟫ → ⟪Google Flow Omni 1.2⟫ → ⟪Structured [A]→[B]→[C] Assembly⟫ → ⟪Deterministic Fail-Closed QA⟫.",
 
       s04Stage: "Stage 04",
-      s04Title: "FastCut Rust Engine & 6-Gate PreShipMediaQAGate",
-      s04Desc: "Replacing browser-based frame compositing with a native Rust + libass + FFmpeg GPU assembler cut render time ~7× while a 4,370-line deterministic Python gate blocks broken audio, identity drift, and caption errors before human review.",
+      s04Title: "FastCut Rust/C Engine & 6-Gate PreShipMediaQAGate",
+      s04Desc: "Replacing browser-based frame compositing with Rust (fastcut_validator.rs 6/6 strict schema locks), a C libass RGBA subtitle pipe, FFmpeg GPU, 2-pass EBU R128 loudnorm, and .otio.json timelines cut render time ~7× (legacy Remotion kept as frozen fallback) while SHA-256-bound PreShipMediaQAGate blocks broken audio, identity drift, and subtitle errors before human review.",
       speedTitle: "Render Speed Benchmark",
       speedBadge: "18/18 Stress Tests",
       sbRemotionLabel: "Remotion (Chromium React)",
@@ -123,12 +123,15 @@ window.STUDIO_I18N = {
       mcContLabel: "Strict Continuity Gate",
       mcContSub: "100% blind QA pass (/100)",
       qaTitle: "PreShipMediaQAGate · 6 Fail-Closed Gates",
-      qaBadge: "4,370L Python",
-      qaTabsAria: "Inspect Vision v4 QA gates",
+      qaBadge: "Rust + C + SHA-256",
+      qaTabsAria: "Inspect PreShipMediaQAGate checks",
       giStatus: "FAIL-CLOSED",
       giMetricLabel: "Verified Signal",
       quarantineBadge: "23 quarantined",
       quarantineText: "Defective TTS voice renders caught and blocked automatically before shipping.",
+      qaMaturityTag: "PROD TRUTH",
+      qaMaturityStrong: "Production Maturity: Why brittle Whisper ASR and curved-surface OCR were retired in favor of SHA-256-bound Independent Blind Multimodal Watch+Listen.",
+      qaMaturityBody: "Legacy Whisper ASR triggered bilingual ES/EN false-blocks and raw OCR choked on curved jar labels. Today, deterministic FastCut validation (Rust fastcut_validator.rs 6/6 schema locks, C libass RGBA pipe, .otio.json, EBU R128 loudnorm) pairs with SHA-256-bound Blind Multimodal QA (92.64/100 mean; >= 85/100 gate), keeping Remotion strictly as a frozen fallback.",
 
       s05Stage: "Stage 05",
       s05Title: "Live Curated 9:16 Reel & Organic Traction",
@@ -209,8 +212,8 @@ window.STUDIO_I18N = {
         stage: "Stage 04",
         short: "FastCut",
         metric: "5.58s avg",
-        title: "Rust + libass + FFmpeg GPU",
-        body: "Structured [A]→[B]→[C] assembly cuts render latency ~7× versus Remotion (39.25s) and ~4× versus HTML/CDP (22.9s avg).",
+        title: "Rust + C libass + FFmpeg GPU",
+        body: "Rust (fastcut_validator.rs 6/6 locks) + C libass RGBA pipe + .otio.json + 2-pass EBU R128 cuts render latency ~7× vs legacy Remotion (39.25s) and ~4× vs HTML/CDP (22.9s avg).",
         href: "#engine-qa",
         linkLabel: "View Speed Benchmark"
       },
@@ -218,8 +221,8 @@ window.STUDIO_I18N = {
         stage: "Stage 05",
         short: "QA Gate",
         metric: "6 gates",
-        title: "PreShipMediaQAGate (4,370L)",
-        body: "Fail-closed Vision v4 checks (ArcFace, WhisperX, ocrmac, Light-ASD, DeepGaze III, PDQ) quarantined 23 defective TTS renders.",
+        title: "PreShipMediaQAGate (SHA-256)",
+        body: "6 fail-closed production gates (FFmpeg/EBU R128, Blind Multimodal QA, ASS/SRT Hygiene, Safe-Zone Caption Guard, Product Physics + dHash, ArcFace + Voice Timbre) quarantined 23 defective TTS renders.",
         href: "#engine-qa",
         linkLabel: "Inspect All 6 Gates"
       },
@@ -516,45 +519,45 @@ window.STUDIO_I18N = {
     qaGates: [
       {
         code: "GATE 01",
-        name: "ArcFace",
-        role: "Facial identity cosine verification",
-        desc: "Embeds face crops from every scene beat and compares cosine similarity against the locked character anchor so personas never silently morph between cuts.",
-        metric: "0.9845 cosine on Flow Omni 1.2"
+        name: "FFmpeg / EBU R128",
+        role: "Stream, 9:16 & Loudness Guard",
+        desc: "Runs ffprobe/ffmpeg frozen-frame detection, 9:16 geometry validation, and 2-pass EBU R128 loudnorm targeting TP <= -1.0 dBTP post-AAC so shipped masters hit broadcast audio and stream specs.",
+        metric: "TP <= -1.0 dBTP post-AAC"
       },
       {
         code: "GATE 02",
-        name: "WhisperX",
-        role: "Word-level ASR timing & script integrity",
-        desc: "Extracts word-level timestamps from rendered audio tracks to verify subtitle alignment, pacing cadence, and missing or garbled spoken words.",
-        metric: "Auto-blocks desynced TTS beats"
+        name: "Blind Multimodal QA",
+        role: "Independent Watch+Listen Audit",
+        desc: "Retired brittle Whisper ASR after bilingual false-blocks. Runs a full-MP4 independent multimodal model (eyes+ears) bound by a SHA-256 receipt with verbatim transcript and continuity checks.",
+        metric: "92.64/100 mean (>= 85/100 gate)"
       },
       {
         code: "GATE 03",
-        name: "ocrmac",
-        role: "Burned-in caption & label OCR audit",
-        desc: "Runs native macOS Vision OCR across keyframes to verify on-screen captions, overlays, and text readability remain legible with zero clipped characters.",
-        metric: "Native Vision OCR pass"
+        name: "ASS / SRT Hygiene",
+        role: "Subtitle Timeline Guard",
+        desc: "Enforces strict >= 350ms minimum cue dwell, zero timestamp collisions, and exact frame-level burn-in synchronization across the C libass RGBA subtitle rendering pipe.",
+        metric: ">= 350ms dwell · zero overlaps"
       },
       {
         code: "GATE 04",
-        name: "Light-ASD",
-        role: "Active speaker lip-sync verification",
-        desc: "Matches mouth motion trajectories directly to active vocal audio intervals to catch frozen faces, wrong-speaker motion, or drifted dubbing.",
-        metric: "Per-beat lip-sync lock"
+        name: "Safe-Zone Caption Guard",
+        role: "Burned-Text & UI Boundary Check",
+        desc: "Retired brittle curved-jar OCR from blocking. Deterministic OCR is strictly scoped to safe-zone subtitle overlap and duplicate CTA detection, while curved product visual fidelity is verified by Multimodal Vision.",
+        metric: "Zero UI-zone overlap or dupe CTAs"
       },
       {
         code: "GATE 05",
-        name: "DeepGaze III",
-        role: "Visual saliency & attention mapping",
-        desc: "Predicts viewer eye-fixation hotspots across the opening hook and mid-beat transitions to confirm framing keeps focus on face and story action.",
-        metric: "Supports 37.5% 3s retention lead"
+        name: "Product Physics + dHash",
+        role: "Presence & Perceptual Dedup",
+        desc: "Verifies target product presence and brand color integrity alongside intra-video perceptual dHash checks to block accidental frame loops, stale exports, and mid-clip freezes.",
+        metric: "Perceptual dHash loop & freeze lock"
       },
       {
         code: "GATE 06",
-        name: "PDQ",
-        role: "Perceptual frame deduplication",
-        desc: "Computes perceptual hashes across clips and masters to prevent duplicate uploads, accidental recycled frames, or stale cut re-exports.",
-        metric: "Zero duplicate master leaks"
+        name: "ArcFace + Voice Timbre",
+        role: "Cross-Persona Identity Lock",
+        desc: "Pairs ArcFace facial embedding cosine verification with spectral head-vs-tail voice timbre continuity across every cut so persona identity and vocal tone never drift.",
+        metric: "0.9845 ArcFace cosine + voice match"
       }
     ],
 
@@ -646,12 +649,12 @@ window.STUDIO_I18N = {
         tier: "Tier 0",
         cost: "0 LLM tokens",
         color: "var(--lime)",
-        title: "Deterministic Local QA & FFmpeg/Rust",
-        model: "Python + Rust Local Binaries",
+        title: "Deterministic Local QA & Rust/C FastCut",
+        model: "Rust + C (libass) + FFmpeg Binaries",
         items: [
-          "PreShipMediaQAGate (4,370 lines, 6 fail-closed gates)",
-          "Architecture Linter (2,951 lines) blocking drift",
-          "Compact live state snapshot (<8 KB) injected per run"
+          "fastcut_validator.rs (6/6 strict schema locks) + .otio.json",
+          "EBU R128 2-pass loudnorm, ASS/SRT hygiene & dHash checks",
+          "SHA-256-bound verification receipts (<8 KB live snapshot)"
         ],
         proof: "100% exact · zero hallucinations"
       },
@@ -739,15 +742,15 @@ window.STUDIO_I18N = {
         title: "Automated Pre-Workshop Vision QA (~80% Filtered)",
         summary: "Runs deterministic multi-signal checks ahead of human creative directors so reviewers only inspect strong cuts instead of burning studio hours hunting lip-sync glitches or voice defects.",
         points: [
-          "6 fail-closed gates: ArcFace, WhisperX, ocrmac, Light-ASD, DeepGaze III, PDQ",
+          "6 fail-closed gates: FFmpeg/EBU R128, Blind Multimodal QA, ASS/SRT Hygiene, Safe-Zone Caption Guard, Product Physics + dHash, ArcFace + Voice Timbre",
           "Roughly 80% of raw defects quarantined automatically before workshop review",
-          "Every flagged anomaly outputs exact millisecond timestamp markers for targeted repair"
+          "SHA-256 receipts bind every blind Watch+Listen audit to exact millisecond timestamps"
         ],
         specTitle: "QA Gate Surface",
         specs: [
-          { k: "Gate Codebase", v: "4,370L Python" },
+          { k: "Gate Stack", v: "Rust + C + SHA-256" },
           { k: "Defect Filter", v: "~80% pre-human" },
-          { k: "Blind Audit", v: "92.64 / 100 Pass" },
+          { k: "Blind Audit", v: "92.64 / 100 (>= 85)" },
           { k: "Quarantine Log", v: "23 TTS blocked" }
         ]
       },
@@ -759,7 +762,7 @@ window.STUDIO_I18N = {
         points: [
           "Single edit manifest scales to 16:9 cinema brand films + 9:16 social cuts",
           "Native Arabic cursive ligatures and BiDi isolation for mixed Arabic/Latin scripts",
-          "Sub-6s Rust + libass + FFmpeg GPU turnaround enables real-time live review sessions"
+          "Sub-6s Rust + C libass + FFmpeg GPU turnaround enables real-time live review sessions"
         ],
         specTitle: "Scaling Module Spec",
         specs: [
@@ -803,7 +806,7 @@ window.STUDIO_I18N = {
       heroExp: "أكثر من ⟦6⟧ سنوات في الأنظمة الموزّعة والـ ⟦Backend⟧",
       heroTitle: "مهندس أنظمة إنتاج الفيديو بالذكاء الاصطناعي ومخرج تقني",
       heroLead: "أُصمّم وأبني مصانع إنتاج فيديو حتمية بالذكاء الاصطناعي بصيغة ⟦9:16⟧ وثنائية اللغة (⟦EN/ES⟧)، مرتكزة على تثبيت الهوية البصرية، لتستبدل عشوائية التلقين بعوالم شخصيات متّسقة، ومُجمّع ⟦Rust⟧ بسرعة ⟦5.58s⟧، وبوابات فحص بصري صارمة.",
-      heroStack: "مبني على ⟦Node.js⟧ و⟦NestJS⟧ و⟦TypeScript⟧ و⟦Rust⟧ و⟦ClickHouse⟧ و⟦RabbitMQ/Redis⟧ و⟦Google Flow Omni 1.2⟧ و⟦Python Vision v4⟧ — جاهز للإنتاج الفوري باللغتين الإنجليزية والإسبانية، ومُهندس للتوسع المؤسسي نحو ⟦16:9⟧ واللغة العربية (⟦RTL/BiDi⟧).",
+      heroStack: "مبني على ⟦Node.js⟧ و⟦NestJS⟧ و⟦TypeScript⟧ و⟦Rust⟧ و⟦C (libass)⟧ و⟦FFmpeg⟧ و⟦ClickHouse⟧ و⟦RabbitMQ/Redis⟧ و⟦Google Flow Omni 1.2⟧ وبوابة ⟦PreShipMediaQAGate⟧ — جاهز للإنتاج الفوري باللغتين الإنجليزية والإسبانية، ومُهندس للتوسع المؤسسي نحو ⟦16:9⟧ واللغة العربية (⟦RTL/BiDi⟧).",
       ctaWatchFilm: "شاهد الفيلم السينمائي (⟦24⟧ ثانية)",
       ctaWatchReel: "شاهد النماذج الثمانية الإنتاجية",
       ctaBlueprint: "استعرض المخطط المرجعي",
@@ -880,8 +883,8 @@ window.STUDIO_I18N = {
       calloutBody: "الموثوقية الإنتاجية لا تأتي من المراهنة على صياغة التلقين، بل من هندسة مسار متكامل: ⟪تثبيت الهوية المرجعية أولاً⟫ ← ⟪محرك ⟦Google Flow Omni 1.2⟧⟫ ← ⟪التجميع المهيكل ⟦[A]→[B]→[C]⟧⟫ ← ⟪الفحص الحتمي الإلزامي⟫.",
 
       s04Stage: "المرحلة ⟦04⟧",
-      s04Title: "محرك ⟦FastCut⟧ بلغة ⟦Rust⟧ وبوابات الفحص الست ⟦(PreShipMediaQAGate)⟧",
-      s04Desc: "أدّى استبدال التركيب القائم على المتصفح بمُجمّع أصلي بلغة ⟦Rust⟧ مع ⟦libass⟧ و⟦FFmpeg GPU⟧ إلى تسريع التصدير بنحو ⟦~7×⟧، بينما تمنع بوابة ⟦Python⟧ الحتمية (⟦4,370⟧ سطراً) شحن أي خلل صوتي أو تشوّه هوية أو أخطاء ترجمة قبل المراجعة البشرية.",
+      s04Title: "محرك ⟦FastCut⟧ بلغة ⟦Rust⟧ و⟦C⟧ وبوابات الفحص الست ⟦(PreShipMediaQAGate)⟧",
+      s04Desc: "أدّى استبدال التركيب القائم على المتصفح بمحرك ⟦Rust⟧ (أقفال ⟦fastcut_validator.rs⟧ الـ ⟦6/6⟧) وأنبوب ⟦C libass RGBA⟧ ومخطط ⟦.otio.json⟧ ومعايرة ⟦EBU R128 loudnorm⟧ إلى تسريع التصدير بنحو ⟦~7×⟧ (مع إبقاء ⟦Remotion⟧ كخيار احتياطي مجمّد)، بينما تمنع بوابات ⟦PreShipMediaQAGate⟧ الموثّقة ببصمة ⟦SHA-256⟧ شحن أي خلل صوتي أو انحراف هوية أو خطأ ترجمة قبل المراجعة البشرية.",
       speedTitle: "اختبار سرعة التجميع والتصدير",
       speedBadge: "اجتياز ⟦18/18⟧ اختبار إجهاد",
       sbRemotionLabel: "⟦Remotion (Chromium React)⟧",
@@ -894,13 +897,16 @@ window.STUDIO_I18N = {
       mcCdpSub: "بدون تشغيل متصفح ⟦Chrome⟧",
       mcContLabel: "بوابة الاتساق الصارمة",
       mcContSub: "اجتياز أعمى ⟦100%⟧ (من ⟦100⟧)",
-      qaTitle: "بوابات الفحص الست الحتمية (⟦PreShipMediaQAGate⟧)",
-      qaBadge: "⟦4,370⟧ سطر ⟦Python⟧",
-      qaTabsAria: "استعراض بوابات الفحص الست في Vision v4",
+      qaTitle: "بوابات الفحص الست الحتمية ⟦(PreShipMediaQAGate)⟧",
+      qaBadge: "⟦Rust + C + SHA-256⟧",
+      qaTabsAria: "استعراض بوابات الفحص الست في PreShipMediaQAGate",
       giStatus: "إغلاق فوري عند الفشل",
       giMetricLabel: "المؤشر المُتحقَّق منه",
       quarantineBadge: "عزل ⟦23⟧ حالة",
       quarantineText: "تم رصد وعزل ⟦23⟧ مقطعاً صوتياً معيباً (⟦TTS⟧) تلقائياً قبل مرحلة النشر.",
+      qaMaturityTag: "حقيقة الإنتاج",
+      qaMaturityStrong: "نضج معماري: لماذا تم استبعاد ⟦Whisper ASR⟧ الهشّ و⟦OCR⟧ الأسطح المنحنية لصالح المراجعة العمياء متعددة الوسائط المرتبطة ببصمة ⟦SHA-256⟧.",
+      qaMaturityBody: "تسبّب ⟦Whisper ASR⟧ سابقاً في حظرٍ خاطئ للنطق ثنائي اللغة (⟦ES/EN⟧)، كما فشل ⟦OCR⟧ الخام مع الملصقات المنحنية على العبوات. تفصل المنظومة الحالية بين التحقق الحتمي (⟦Rust fastcut_validator.rs⟧ بأقفال ⟦6/6⟧، وأنبوب ⟦C libass RGBA⟧، ومخطط ⟦.otio.json⟧، ومعايرة ⟦EBU R128 loudnorm⟧) وبين فحص المراجعة العمياء بالمشاهدة والاستماع المرتبط ببصمة ⟦SHA-256⟧ (متوسط ⟦92.64/100⟧ وعتبة نجاح ⟦>= 85/100⟧) مع الإبقاء على ⟦Remotion⟧ كخيار احتياطي مجمّد.",
 
       s05Stage: "المرحلة ⟦05⟧",
       s05Title: "معرض الأعمال العمودية ⟦9:16⟧ والانتشار العضوي",
@@ -981,8 +987,8 @@ window.STUDIO_I18N = {
         stage: "المرحلة ⟦04⟧",
         short: "⟦FastCut⟧",
         metric: "متوسط ⟦5.58s⟧",
-        title: "محرك ⟦Rust + libass + FFmpeg GPU⟧",
-        body: "يُقلّص التجميع المهيكل ⟦[A]→[B]→[C]⟧ زمن التصدير بنحو ⟦~7×⟧ مقارنةً بـ ⟦Remotion⟧ (⟦39.25s⟧) وبنحو ⟦~4×⟧ مقارنةً بـ ⟦HTML/CDP⟧ (⟦22.9s⟧).",
+        title: "محرك ⟦Rust + C libass + FFmpeg GPU⟧",
+        body: "يُقلّص التجميع عبر ⟦Rust fastcut_validator.rs⟧ وأنبوب ⟦C libass⟧ ومخطط ⟦.otio.json⟧ ومعايرة ⟦EBU R128⟧ زمن التصدير بنحو ⟦~7×⟧ مقارنةً بـ ⟦Remotion⟧ (⟦39.25s⟧) وبنحو ⟦~4×⟧ مقارنةً بـ ⟦HTML/CDP⟧ (⟦22.9s⟧).",
         href: "#engine-qa",
         linkLabel: "شاهد اختبار السرعة"
       },
@@ -990,8 +996,8 @@ window.STUDIO_I18N = {
         stage: "المرحلة ⟦05⟧",
         short: "بوابة الفحص",
         metric: "⟦6⟧ بوابات",
-        title: "بوابة ⟦PreShipMediaQAGate⟧ (⟦4,370L⟧)",
-        body: "فحوصات إغلاق حتمية عبر ⟦Vision v4⟧ (⟦ArcFace⟧ و⟦WhisperX⟧ و⟦ocrmac⟧ و⟦Light-ASD⟧ و⟦DeepGaze III⟧ و⟦PDQ⟧) عزلت ⟦23⟧ صوتاً معيباً.",
+        title: "بوابة ⟦PreShipMediaQAGate (SHA-256)⟧",
+        body: "ست بوابات إغلاق حتمية (⟦FFmpeg / EBU R128⟧، والمراجعة العمياء متعددة الوسائط، ونظافة ⟦ASS/SRT⟧، وحماية المنطقة الآمنة، وفيزياء المنتج + ⟦dHash⟧، و⟦ArcFace⟧ + نبرة الصوت) عزلت ⟦23⟧ صوتاً معيباً.",
         href: "#engine-qa",
         linkLabel: "تفحّص البوابات الست"
       },
@@ -1288,45 +1294,45 @@ window.STUDIO_I18N = {
     qaGates: [
       {
         code: "البوابة ⟦01⟧",
-        name: "ArcFace",
-        role: "التحقق الرياضي من تطابق هوية الوجه",
-        desc: "تحسب البوابة التشابه الجيبي لمتجهات الوجه في كل مشهد مقارنةً بالصورة المرجعية المثبتة لمنع أي تغيّر صامت في الملامح بين اللقطات.",
-        metric: "تطابق ⟦0.9845⟧ على ⟦Flow Omni 1.2⟧"
+        name: "FFmpeg / EBU R128",
+        role: "حماية التدفق والأبعاد ⟦9:16⟧ ومعايرة الصوت",
+        desc: "تشغّل فحص تجمد الإطارات عبر ⟦ffprobe/ffmpeg⟧ والتحقق من نسبة العرض ⟦9:16⟧ ومعايرة ⟦EBU R128 loudnorm⟧ بمرحلتين لضبط القمة عند ⟦<= -1.0 dBTP⟧ بعد ترميز ⟦AAC⟧.",
+        metric: "مستوى قمة ⟦<= -1.0 dBTP⟧ بعد ⟦AAC⟧"
       },
       {
         code: "البوابة ⟦02⟧",
-        name: "WhisperX",
-        role: "ضبط توقيت النطق وسلامة النص على مستوى الكلمة",
-        desc: "تستخرج الطوابع الزمنية لكل كلمة من المسار الصوتي للتحقق من تزامن الترجمة وإيقاع الإلقاء وكشف الكلمات الناقصة أو المشوّهة.",
-        metric: "حظر تلقائي لمقاطع ⟦TTS⟧ غير المتزامنة"
+        name: "Blind Multimodal QA",
+        role: "تدقيق أعمى مستقل بالمشاهدة والاستماع",
+        desc: "تم استبعاد ⟦Whisper ASR⟧ الهشّ بعد تسبّبه بحظرٍ خاطئ في المقاطع ثنائية اللغة؛ يراجع نموذج متعدد الوسائط مستقل الفيديو الكامل (صوتاً وصورةً) مرتبطاً ببصمة ⟦SHA-256⟧ وتدقيقٍ حرفي للنص.",
+        metric: "متوسط ⟦92.64/100⟧ (عتبة النجاح ⟦>= 85/100⟧)"
       },
       {
         code: "البوابة ⟦03⟧",
-        name: "ocrmac",
-        role: "تدقيق ⟦OCR⟧ للترجمات والنصوص المدمجة",
-        desc: "تشغّل محرك ⟦macOS Vision OCR⟧ الأصلي على الإطارات الرئيسية لضمان وضوح العناوين والنصوص المدمجة دون أي اقتصاص أو تداخل.",
-        metric: "اجتياز فحص ⟦Vision OCR⟧ الأصلي"
+        name: "ASS / SRT Hygiene",
+        role: "حارس الجدول الزمني للترجمة",
+        desc: "تفرض البوابة بقاء كل سطر ترجمة لمدة ⟦>= 350ms⟧ كحد أدنى، وتمنع تداخل الطوابع الزمنية بالكامل، وتضبط التزامن الإطاري عبر أنبوب ⟦C libass RGBA⟧.",
+        metric: "مدة بقاء ⟦>= 350ms⟧ · صفر تعارضات"
       },
       {
         code: "البوابة ⟦04⟧",
-        name: "Light-ASD",
-        role: "التحقق من تطابق حركة الشفاه مع المتحدث النشط",
-        desc: "تطابق مسارات حركة الفم مباشرةً مع فترات الصوت المنطوق لرصد الوجوه الجامدة أو حركة المتحدث الخاطئ أو انزياح الدبلجة.",
-        metric: "قفل مزامنة الشفاه لكل مقطع"
+        name: "Safe-Zone Caption Guard",
+        role: "فحص النصوص المدمجة وحدود الواجهة",
+        desc: "تم إلغاء حظر ⟦OCR⟧ للأسطح المنحنية؛ يقتصر ⟦OCR⟧ الحتمي حصراً على كشف تداخل الترجمة مع المنطقة الآمنة وتكرار أزرار ⟦CTA⟧، بينما تتولّى الرؤية متعددة الوسائط مطابقة ملصق المنتج.",
+        metric: "صفر تداخل بالواجهة أو تكرار ⟦CTA⟧"
       },
       {
         code: "البوابة ⟦05⟧",
-        name: "DeepGaze III",
-        role: "خرائط البروز البصري وتوجيه انتباه المشاهد",
-        desc: "تتنبأ بنقاط تركيز عين المشاهد خلال الخطاف الافتتاحي والانتقالات الوسطى للتأكد من بقاء البؤرة البصرية على الوجه والحدث.",
-        metric: "يدعم معدل احتفاظ ⟦37.5%⟧ بأول ⟦3⟧ ثوانٍ"
+        name: "Product Physics + dHash",
+        role: "التحقق من وجود المنتج ومنع التكرار الإدراكي",
+        desc: "تتحقق البوابة من حضور المنتج المستهدف ودقة ألوانه إلى جانب فحص البصمة الإدراكية ⟦dHash⟧ داخل الفيديو لرصد حلقات الإطارات المكررة والتجمد المفاجئ.",
+        metric: "حماية ⟦dHash⟧ ضد التكرار والتجمد"
       },
       {
         code: "البوابة ⟦06⟧",
-        name: "PDQ",
-        role: "منع تكرار الإطارات بالبصمة الإدراكية",
-        desc: "تحسب بصمات إدراكية للمقاطع والنسخ النهائية لمنع رفع مقاطع مكررة أو تدوير لقطات مستهلكة عن طريق الخطأ.",
-        metric: "صفر تسريبات لنسخ مكررة"
+        name: "ArcFace + Voice Timbre",
+        role: "قفل تطابق الهوية البصرية ونبرة الصوت",
+        desc: "تجمع البوابة بين قياس تطابق الوجه عبر ⟦ArcFace⟧ ومقارنة البصمة الطيفية لنبرة الصوت بين بداية المقطع ونهايته لمنع أي انزياح في الشخصية أو الصوت.",
+        metric: "تطابق ⟦0.9845⟧ في ⟦ArcFace⟧ + ثبات النبرة"
       }
     ],
 
@@ -1418,12 +1424,12 @@ window.STUDIO_I18N = {
         tier: "المستوى ⟦0⟧",
         cost: "⟦0⟧ توكنات ⟦LLM⟧",
         color: "var(--lime)",
-        title: "فحص محلي حتمي ومُجمّع ⟦FFmpeg/Rust⟧",
-        model: "ملفات تنفيذية محلية ⟦Python + Rust⟧",
+        title: "فحص محلي حتمي ومُجمّع ⟦Rust/C FastCut⟧",
+        model: "ملفات تنفيذية محلية ⟦Rust + C (libass) + FFmpeg⟧",
         items: [
-          "بوابة ⟦PreShipMediaQAGate⟧ (⟦4,370⟧ سطراً، ⟦6⟧ بوابات إغلاق حتمية)",
-          "مدقّق المعمارية (⟦2,951⟧ سطراً) لمنع الانحراف الهندسي",
-          "لقطة حالة تشغيلية مضغوطة (⟦<8 KB⟧) تُحقن مع كل جولة"
+          "محقق ⟦fastcut_validator.rs⟧ (⟦6/6⟧ أقفال) ومخطط ⟦.otio.json⟧",
+          "معايرة ⟦EBU R128 loudnorm⟧، ونظافة ⟦ASS/SRT⟧، وفحوصات ⟦dHash⟧",
+          "إيصالات تحقق موثّقة ببصمة ⟦SHA-256⟧ (لقطة حالة ⟦<8 KB⟧)"
         ],
         proof: "دقة ⟦100%⟧ · صفر هلوسات"
       },
@@ -1511,15 +1517,15 @@ window.STUDIO_I18N = {
         title: "الفحص البصري المسبق المؤتمت (تصفية ⟦~80%⟧)",
         summary: "يشغّل فحوصات حتمية متعددة الإشارات قبل وصول النسخ للمخرجين البشريين، بحيث لا يراجع المدراء إلا اللقطات السليمة بدلاً من إهدار ساعات الاستوديو في تصيّد أخطاء الشفاه أو الصوت.",
         points: [
-          "⟦6⟧ بوابات إغلاق حتمية: ⟦ArcFace⟧ و⟦WhisperX⟧ و⟦ocrmac⟧ و⟦Light-ASD⟧ و⟦DeepGaze III⟧ و⟦PDQ⟧",
+          "⟦6⟧ بوابات إغلاق حتمية: ⟦FFmpeg / EBU R128⟧، و⟦Blind Multimodal QA⟧، و⟦ASS / SRT Hygiene⟧، و⟦Safe-Zone Caption Guard⟧، و⟦Product Physics + dHash⟧، و⟦ArcFace + Voice Timbre⟧",
           "تصفية وعزل نحو ⟦80%⟧ من العيوب الخام تلقائياً قبل ورشة المراجعة",
-          "كل خلل مرصود يصدر طوابع زمنية دقيقة بالميلي ثانية لإصلاح موضعي فوري"
+          "تربط إيصالات ⟦SHA-256⟧ كل تدقيق أعمى بطوابع زمنية دقيقة بالميلي ثانية"
         ],
         specTitle: "نطاق بوابة الفحص",
         specs: [
-          { k: "حجم شيفرة الفحص", v: "⟦4,370⟧ سطر ⟦Python⟧" },
+          { k: "بنية الفحص", v: "⟦Rust + C + SHA-256⟧" },
           { k: "نسبة التصفية", v: "⟦~80%⟧ قبل البشري" },
-          { k: "التدقيق الأعمى", v: "اجتياز ⟦92.64 / 100⟧" },
+          { k: "التدقيق الأعمى", v: "⟦92.64 / 100⟧ (⟦>= 85⟧)" },
           { k: "سجل العزل", v: "عزل ⟦23 TTS⟧" }
         ]
       },
@@ -1531,7 +1537,7 @@ window.STUDIO_I18N = {
         points: [
           "ملف مونتاج واحد يخدم أفلام العلامة التجارية ⟦16:9⟧ والمقاطع الاجتماعية ⟦9:16⟧",
           "دعم أصيل لاتصال الحروف العربية وعزل الاتجاه ثنائي النسق (⟦BiDi⟧) للنصوص المختلطة",
-          "استجابة دون ⟦6⟧ ثوانٍ عبر ⟦Rust + libass + FFmpeg GPU⟧ تتيح مراجعة تفاعلية مباشرة"
+          "استجابة دون ⟦6⟧ ثوانٍ عبر ⟦Rust + C libass + FFmpeg GPU⟧ تتيح مراجعة تفاعلية مباشرة"
         ],
         specTitle: "مواصفات وحدة التوسع",
         specs: [
