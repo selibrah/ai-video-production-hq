@@ -113,6 +113,8 @@ button {
 .bidi-ltr {
   direction: ltr;
   unicode-bidi: isolate;
+  display: inline-block;
+  max-width: 100%;
 }
 [dir="ltr"] {
   unicode-bidi: isolate;
@@ -187,6 +189,9 @@ button {
 }
 
 .stage-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 10px;
   border-radius: var(--r-ctrl);
   font-size: 13px;
@@ -209,7 +214,6 @@ button {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
-  margin-inline-end: 6px;
 }
 
 .rail-actions {
@@ -331,6 +335,9 @@ button {
   gap: 6px;
 }
 .mobile-drawer a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 14px 12px;
   border-bottom: 1px solid var(--border-grid);
   font-family: var(--font-display);
